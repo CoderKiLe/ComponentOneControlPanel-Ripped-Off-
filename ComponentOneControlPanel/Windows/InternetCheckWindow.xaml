@@ -1,0 +1,92 @@
+﻿<Window
+    x:Class="C1.Tools.ComponentOneControlPanel.Windows.InternetCheckWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:C1.Tools.ComponentOneControlPanel.UserControls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:C1.Tools.ComponentOneControlPanel.Windows"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="C1ControlPanel"
+    MouseDown="Window_MouseDown"
+    Style="{StaticResource appWindowStyle}"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    <Border Style="{StaticResource windowBorder}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="5*" />
+                <RowDefinition Height="9*" />
+                <RowDefinition Height="7*" />
+                <RowDefinition Height="40*" />
+                <RowDefinition Height="36" />
+                <RowDefinition Height="13*" />
+            </Grid.RowDefinitions>
+            <controls:WindowHeader ActionButtonClicked="WindowHeader_ActionButtonClicked" />
+            <StackPanel
+                Grid.Row="1"
+                Grid.RowSpan="4"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Visibility="{Binding IsChecking, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource spnrVsbCnvrt}}">
+                <controls:AnimatedImage
+                    x:Name="progControl"
+                    Grid.Row="1"
+                    Grid.RowSpan="4"
+                    Width="100"
+                    Height="100" />
+                <TextBlock
+                    Margin="0,10"
+                    FontSize="14"
+                    FontWeight="SemiBold"
+                    Style="{StaticResource FooterTextBlockStyle}"
+                    Text="{StaticResource chkIntntConnectionTxt}" />
+            </StackPanel>
+            <StackPanel
+                Grid.Row="1"
+                Grid.RowSpan="4"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Visibility="{Binding IsNotOnInterNet, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource spnrVsbCnvrt}}">
+                <Button
+                    Width="164"
+                    Height="139"
+                    Style="{StaticResource errBtnStyle}" />
+
+                <TextBlock
+                    Width="950"
+                    Style="{StaticResource HedrTxtStyle}"
+                    Text="{StaticResource InternetErrorTxt}" />
+                <TextBlock Style="{StaticResource BoldHedrTxtStyle}" Text="{StaticResource WhiteListTxt}" />
+                <ItemsControl Margin="0,5,0,0" ItemsSource="{Binding CheckUrls}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel />
+                        </ItemsPanelTemplate>
+
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button
+                                Margin="5,5,0,0"
+                                Click="OpenLinkButton_Click"
+                                Content="{Binding}"
+                                Style="{StaticResource ContactUsBtnStyle}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource BoldHedrTxtStyle}" Text="{StaticResource offlineListTxt}" />
+                    <Button
+                        Margin="5,19,5,5"
+                        Click="OfflineInstallerLinkButton_Click"
+                        Content="here."
+                        FontSize="16"
+                        Foreground="Black"
+                        Style="{StaticResource HyperlinkBtnStyle}" />
+                </StackPanel>
+
+            </StackPanel>
+            <controls:WindowFooter Grid.Row="5" />
+        </Grid>
+    </Border>
+</Window>

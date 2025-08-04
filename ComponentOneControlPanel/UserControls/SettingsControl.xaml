@@ -1,0 +1,82 @@
+﻿<UserControl x:Class="C1.Tools.ComponentOneControlPanel.UserControls.SettingsControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:C1.Tools.ComponentOneControlPanel.UserControls"
+             mc:Ignorable="d" 
+             d:DesignHeight="700" d:DesignWidth="1270">
+    <Grid>
+        <Border HorizontalAlignment="Stretch" VerticalAlignment="Stretch" BorderBrush="#cecece"
+Background="#cccccc" Opacity="0.3" Cursor="Hand" MouseLeftButtonDown="Border_MouseLeftButtonDown"  />
+        <Border Background="White" Width="642" 
+            Height="494" CornerRadius="7">
+            <Border.BitmapEffect>
+                <DropShadowBitmapEffect Color="Black"
+                    Opacity="0.9"
+                    ShadowDepth="5"
+                    Softness=".8"
+                    Direction="-90"
+                    >
+
+                </DropShadowBitmapEffect>
+            </Border.BitmapEffect>
+            <StackPanel Orientation="Vertical" Margin="37,58,36,38" x:Name="settingsPanel">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{StaticResource ChangeInstallDirTxt}" Style="{StaticResource CntrlDescTxtStyle}" Margin="0"
+HorizontalAlignment="Left" ></TextBlock>
+                    <TextBlock Text="{Binding ErrorAssemblyFolder}" Style="{StaticResource CntrlDescTxtStyle}" Margin="20,0,0,0"
+HorizontalAlignment="Left" Foreground="Red" ></TextBlock>
+                </StackPanel>
+                
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0" Height="32">
+                    <TextBox Width="476" Style="{Binding IsAssembliesFolderSetinRegistry, Converter={StaticResource stngsTxBxStylCnvrt}}"
+HorizontalAlignment="Left" Text="{Binding AssemblyFolder,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"></TextBox>
+                    <Button Style="{Binding IsAssembliesFolderSetinRegistry, Converter={StaticResource stngsBtnStylCnvrt}}" Content="{StaticResource ChangeTxt}"
+                            Margin="10,0,0,0" Width="80" Click="ChangeDirectoryButton_Click" Tag="1"></Button>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,23,0,0">
+                    <TextBlock Text="{StaticResource ChangeSampleDirTxt}" Style="{StaticResource CntrlDescTxtStyle}" 
+HorizontalAlignment="Left" Margin="0" ></TextBlock>
+                    <TextBlock Text="{Binding ErrorSamplesFolder}" Style="{StaticResource CntrlDescTxtStyle}" Margin="20,0,0,0"
+HorizontalAlignment="Left" Foreground="Red" ></TextBlock>
+                </StackPanel>
+               
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0" Height="32">
+                    <TextBox Width="476" Style="{Binding IsSamplesFolderSetinRegistry, Converter={StaticResource stngsTxBxStylCnvrt}}"
+HorizontalAlignment="Left" Text="{Binding SamplesFolder,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"></TextBox>
+                    <Button Style="{Binding IsSamplesFolderSetinRegistry, Converter={StaticResource stngsBtnStylCnvrt}}" Content="{StaticResource ChangeTxt}"
+                            Margin="10,0,0,0" Width="80" Click="ChangeDirectoryButton_Click" Tag="2"></Button>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,23,0,0">
+                    <TextBlock Text="{StaticResource ChangeDownloadDirTxt}" Style="{StaticResource CntrlDescTxtStyle}" 
+HorizontalAlignment="Left" Margin="0" ></TextBlock>
+                    <TextBlock Text="{Binding ErrorDownloadFolder}" Style="{StaticResource CntrlDescTxtStyle}" Margin="20,0,0,0"
+HorizontalAlignment="Left" Foreground="Red" ></TextBlock>
+                </StackPanel>
+                
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0" Height="32">
+                    <TextBox Width="476" Style="{StaticResource dataTxtBoxStyle}"
+HorizontalAlignment="Left" Text="{Binding DownloadFolder,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"></TextBox>
+                    <Button Style="{StaticResource secondaryButtonStyle}" Content="{StaticResource ChangeTxt}"
+                            Margin="10,0,0,0" Width="80" Click="ChangeDirectoryButton_Click" Tag="3"></Button>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,20,0,0" x:Name="joinExperiencePanel">
+                    <CheckBox Style="{StaticResource optionsCheckBoxStyle}" IsChecked="{Binding SendUsageData}" ></CheckBox>
+                    <TextBlock Text="{StaticResource JoincustExprnce}" Style="{StaticResource CntrlDescTxtStyle}" Cursor="Hand"
+                               Margin="0" Padding="0,2,0,0" MouseLeftButtonDown="CheckBoxTextBlock_MouseLeftButtonDown" Tag="1"></TextBlock>
+                    <Button Margin="7,0,0,0" Content="{StaticResource whatsthisStr}" 
+        
+        Style="{StaticResource LaunchButtonStyle}" Click="WhatsThisButton_Click"></Button>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,4,0,0" x:Name="sendVsDataPanel">
+                    <CheckBox Style="{StaticResource optionsCheckBoxStyle}" IsChecked="{Binding SendMachineInfo}" ></CheckBox>
+                    <TextBlock Text="{StaticResource SendDetails}" Style="{StaticResource CntrlDescTxtStyle}" Cursor="Hand"
+           Margin="0" Padding="0,2,0,0" MouseLeftButtonDown="CheckBoxTextBlock_MouseLeftButtonDown" Tag="2"></TextBlock>
+                </StackPanel>
+                <Button Style="{StaticResource licenseActivateBtnStyle}" Content="{StaticResource AcceptSettingsStr}"
+                        HorizontalAlignment="Right" Margin="0,58,10,0" Width="120" Click="AcceptSettingsButton_Click"></Button>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

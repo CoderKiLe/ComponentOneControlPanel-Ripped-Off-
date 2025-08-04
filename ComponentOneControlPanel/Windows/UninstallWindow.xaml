@@ -1,0 +1,201 @@
+﻿<Window
+    x:Class="C1.Tools.ComponentOneControlPanel.Windows.UninstallWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:C1="http://schemas.componentone.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:C1.Tools.ComponentOneControlPanel.UserControls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:C1.Tools.ComponentOneControlPanel.Windows"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="C1ControlPanel"
+    Width="800"
+    Height="450"
+    d:Height="700"
+    d:Width="1100"
+    MouseDown="Window_MouseDown"
+    Style="{StaticResource appWindowStyle}"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    <Border Style="{StaticResource windowBorder}">
+        <Grid>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="5*" />
+                    <RowDefinition Height="9*" />
+                    <RowDefinition Height="7*" />
+                    <RowDefinition Height="40*" />
+                    <RowDefinition Height="36" />
+                    <RowDefinition Height="13*" />
+                </Grid.RowDefinitions>
+                <controls:WindowHeader ActionButtonClicked="WindowHeader_ActionButtonClicked" />
+                <StackPanel
+                    Grid.Row="2"
+                    Grid.RowSpan="2"
+                    Width="345"
+                    Height="165"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal">
+                    <Button
+                        Click="ModifyButton_Click"
+                        Content="{StaticResource ModifyTxt}"
+                        Style="{StaticResource modifyBtnStyle}" />
+                    <Button
+                        Click="UninstallButton_Click"
+                        Content="{StaticResource UninstallTxt}"
+                        Style="{StaticResource uninstallBtnStyle}" />
+                </StackPanel>
+                <Border
+                    Grid.Row="1"
+                    Grid.RowSpan="3"
+                    Margin="20,40"
+                    Background="White"
+                    BorderBrush="#EEE1E1"
+                    BorderThickness="0"
+                    CornerRadius="4"
+                    Visibility="{Binding InstallUninstallProgress, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource spnrVsbCnvrt}}">
+                    <StackPanel>
+                        <TextBlock
+                            Width="350"
+                            Margin="0,20"
+                            FontSize="24"
+                            Style="{StaticResource TrialHedrTxtStyle}"
+                            Text="{StaticResource UninstlPrgTxt}" />
+                        <C1:C1ScrollViewer
+                            Width="550"
+                            Height="350"
+                            Margin="0,20,0,0"
+                            HorizontalAlignment="Center"
+                            Style="{StaticResource CustomizedC1ScrollViewerStyle}"
+                            VerticalScrollBarVisibility="Visible">
+                            <ItemsControl ItemsSource="{Binding EditionList}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Vertical" />
+                                    </ItemsPanelTemplate>
+
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Width="400">
+                                            <TextBlock
+                                                Margin="0,6,0,3"
+                                                HorizontalAlignment="Left"
+                                                FontSize="12"
+                                                FontWeight="Normal"
+                                                Style="{StaticResource TrialHedrTxtStyle}"
+                                                Text="{Binding Name}" />
+                                            <TextBlock
+                                                Margin="0,0,0,3"
+                                                HorizontalAlignment="Left"
+                                                FontSize="12"
+                                                FontWeight="Normal"
+                                                Foreground="Green"
+                                                Style="{StaticResource TrialHedrTxtStyle}"
+                                                Text="{Binding ActionText}"
+                                                Visibility="{Binding IsUpdateComplete, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource progrTxtVsCnvrt}}" />
+
+                                            <StackPanel
+                                                Width="400"
+                                                Margin="0,5,0,0"
+                                                Orientation="Horizontal">
+                                                <C1:C1ProgressBar
+                                                    Width="330"
+                                                    Height="20"
+                                                    Margin="0,0,6,0"
+                                                    HorizontalAlignment="Left"
+                                                    Style="{StaticResource DownloadProgressBarStyle}"
+                                                    ToolTip="{Binding ToolTipp}"
+                                                    Value="{Binding ActionProgress, UpdateSourceTrigger=PropertyChanged}" />
+                                                <Grid>
+                                                    <Grid>
+                                                        <Grid.Visibility>
+                                                            <MultiBinding Converter="{StaticResource nonAbotVbCnvrt}">
+                                                                <Binding Path="IsUpdateComplete" />
+                                                                <Binding Path="IsAborted" />
+                                                            </MultiBinding>
+                                                        </Grid.Visibility>
+                                                        <Button
+                                                            Width="20"
+                                                            Height="20"
+                                                            HorizontalAlignment="Right"
+                                                            Style="{StaticResource successBtnWithElipseStyle}"
+                                                            Visibility="{Binding IsOperationSuccess, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource sucsBtnVbCnvrt}}" />
+                                                        <Button
+                                                            Width="20"
+                                                            Height="20"
+                                                            Style="{StaticResource errBtnStyle}"
+                                                            Visibility="{Binding IsOperationSuccess, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource errBtnVbCnvrt}}" />
+                                                    </Grid>
+
+                                                </Grid>
+                                            </StackPanel>
+                                            <Button
+                                                Margin="0,5,0,0"
+                                                HorizontalAlignment="Left"
+                                                Click="ViewLogButton_Click"
+                                                Content="{StaticResource ViewLogTxt}"
+                                                FontSize="10"
+                                                Foreground="#005FB8"
+                                                Style="{StaticResource HyperlinkBtnStyle}"
+                                                Tag="{Binding OperationLog}">
+                                                <Button.Visibility>
+                                                    <MultiBinding Converter="{StaticResource nonAbotVbCnvrt}">
+                                                        <Binding Path="IsUpdateComplete" />
+                                                        <Binding Path="IsAborted" />
+                                                    </MultiBinding>
+                                                </Button.Visibility>
+                                            </Button>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </C1:C1ScrollViewer>
+                    </StackPanel>
+
+                </Border>
+                <controls:WindowFooter Grid.Row="5" />
+            </Grid>
+            <controls:ErrorControl
+                Margin="0,50,0,0"
+                CloseButtonClicked="ErrorControl_CloseButtonClicked"
+                ErrorMessage="{Binding ErrorMessage}"
+                Visibility="{Binding ShowError, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource spnrVsbCnvrt}}" />
+            <controls:LogViewerControl
+                Margin="0,50,0,0"
+                ButtonClicked="LogViewerControl_CloseButtonClicked"
+                OperationLogs="{Binding OperationLogs}"
+                Visibility="{Binding ViewLog, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource spnrVsbCnvrt}}" />
+            <controls:CommonInstalaltionControl
+                x:Name="commonActionControl"
+                Margin="0,0,0,0"
+                HeaderText="{StaticResource UnInstCommonTxt}"
+                Visibility="{Binding InstallCommonFiles, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource spnrVsbCnvrt}}" />
+            <Grid
+                Margin="0,50,0,120"
+                Background="White"
+                Visibility="{Binding IsSuccess, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource spnrVsbCnvrt}}">
+                <StackPanel
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Orientation="Vertical">
+                    <Button
+                        Width="50"
+                        Height="50"
+                        HorizontalAlignment="Center"
+                        Style="{StaticResource successBtnWithElipseStyle}" />
+                    <TextBlock
+                        Margin="0,10,0,0"
+                        HorizontalAlignment="Center"
+                        Style="{StaticResource HedrTxtStyle}"
+                        Text="{StaticResource UninstallAllSuccessTxt}" />
+                </StackPanel>
+            </Grid>
+            <controls:UpdatingVSControl
+                Margin="0,0,0,0"
+                CloseClicked="UpdatingVSControl_CloseClicked"
+                Visibility="{Binding ShowUpdateVS, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource spnrVsbCnvrt}}" />
+
+        </Grid>
+    </Border>
+</Window>

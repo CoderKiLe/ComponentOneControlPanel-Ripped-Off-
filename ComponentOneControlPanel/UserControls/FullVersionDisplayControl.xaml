@@ -1,0 +1,31 @@
+﻿<UserControl x:Class="C1.Tools.ComponentOneControlPanel.UserControls.FullVersionDisplayControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:C1.Tools.ComponentOneControlPanel.UserControls"
+             mc:Ignorable="d" 
+             d:DesignHeight="48" d:DesignWidth="598" Width="598" Height="48">
+    <Border BorderBrush="#f0f0f0" BorderThickness="1" CornerRadius="4" Background="#dff6dd">
+        <Border.Effect>
+            <DropShadowEffect 
+            Color="Black" 
+            BlurRadius="10" 
+            ShadowDepth="2" 
+            Opacity="0.7" />
+        </Border.Effect>
+        <Grid Margin="15,0,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="20"></ColumnDefinition>
+                <ColumnDefinition></ColumnDefinition>
+                <ColumnDefinition Width="48"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <Button Style="{StaticResource successBtnWithCustomStyle}" Height="22" Width="16" HorizontalAlignment="Center"
+        VerticalAlignment="Center"></Button>
+            <TextBlock Grid.Column="1" Text="{StaticResource fullvrsnBnrTxt}" Margin="0,0,0,0" Style="{StaticResource CntrlDescTxtStyle}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"></TextBlock>
+            <Button Grid.Column="2" Style="{StaticResource closeBtnForBannerStyle}" Click="CloseButton_Click"></Button>
+        </Grid>
+       
+    </Border>
+</UserControl>

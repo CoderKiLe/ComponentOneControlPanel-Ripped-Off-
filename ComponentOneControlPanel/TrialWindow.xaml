@@ -1,0 +1,65 @@
+﻿<Window x:Class="C1.Tools.ComponentOneControlPanel.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:C1.Tools.ComponentOneControlPanel"
+        xmlns:C1="http://schemas.componentone.com/winfx/2006/xaml"
+        mc:Ignorable="d" Style="{StaticResource appWindowStyle}" WindowStartupLocation="CenterScreen" MouseDown="Window_MouseDown"
+        d:Height="700" d:Width="1100"
+       
+       >
+    <Border Style="{StaticResource windowBorder}">
+        <Grid >
+            <Grid.RowDefinitions>
+                <RowDefinition Height="5*"></RowDefinition>
+                <RowDefinition Height="9*"></RowDefinition>
+                <RowDefinition Height="7*"></RowDefinition>
+                <RowDefinition Height="40*"></RowDefinition>
+                <RowDefinition Height="36"></RowDefinition>
+                <RowDefinition Height="13*"></RowDefinition>
+            </Grid.RowDefinitions>
+            <Border Style="{StaticResource topBorderStyle}">
+                <Grid Style="{StaticResource topGridStyle}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition></ColumnDefinition>
+                        <ColumnDefinition></ColumnDefinition>
+                        <ColumnDefinition></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <Button Style="{StaticResource c1VarBtnStyle}"></Button>
+                    <StackPanel  Grid.Column="2" Style="{StaticResource topButtonPanel}"
+                                
+             >
+                        <Button Style="{StaticResource minBtnStyle}" Click="WindowMinimizeButton_Click"></Button>
+                        <Button Style="{Binding WindowState,UpdateSourceTrigger=PropertyChanged,Converter={StaticResource maxValCnvrtr}}" Click="WindowStateChangeButton_Click"></Button>
+                        <Button Style="{StaticResource closeBtnStyle}" Click="WindowCloseButton_Click"></Button>
+                    </StackPanel>
+                </Grid>
+               
+            </Border>
+            <TextBlock Grid.Row="1" Text="{StaticResource FreeTrialString}" Style="{StaticResource TrialHedrTxtStyle}" 
+                       ></TextBlock>
+            <TextBlock Grid.Row="2" Text="{StaticResource C1ControlsDescriptionString}" Style="{StaticResource CntrlDescTxtStyle}" ></TextBlock>
+            <StackPanel Orientation="Horizontal" Grid.Row="4"  HorizontalAlignment="Center">
+                <Button Content="{StaticResource ProceedTrialString}" Style="{StaticResource actionBtnStyle}"></Button>
+                <Button Content="{StaticResource FullVersionString}" Style="{StaticResource actionBtnlowPriortyStyle}" Margin="5,0"></Button>
+            </StackPanel>
+            <C1:C1ScrollViewer Grid.Row="3" x:Name="testViewer"  Width="300" VerticalScrollBarVisibility="Visible"
+                                >
+                
+                <StackPanel Orientation="Vertical" x:Name="viewer"></StackPanel>
+            </C1:C1ScrollViewer>
+            <StackPanel Style="{StaticResource bottomPanel}" Grid.Row="5">
+                <Button Style="{StaticResource logoBtnStyle}"></Button>
+                <Border Height="7px"></Border>
+                <TextBlock Text="{StaticResource VersionTxt}" Style="{StaticResource FooterTextBlockStyle}" ></TextBlock>
+                <TextBlock Text="{StaticResource Copyright}" Style="{StaticResource FooterTextBlockStyle}" ></TextBlock>
+                <StackPanel Style="{StaticResource contactPanel}">
+                    <TextBlock Text="{StaticResource CallString}" Style="{StaticResource FooterTextBlockStyle}" ></TextBlock>
+                    <Button Content="{StaticResource ContactUsString}" Style="{StaticResource ContactUsBtnStyle}" Click="ContactUsButton_Click"></Button>
+                </StackPanel>
+                
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

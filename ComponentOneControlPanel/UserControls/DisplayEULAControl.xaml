@@ -1,0 +1,40 @@
+﻿<UserControl x:Class="C1.Tools.ComponentOneControlPanel.UserControls.DisplayEULAControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:C1.Tools.ComponentOneControlPanel.UserControls"
+             xmlns:c1="http://schemas.componentone.com/winfx/2006/xaml"
+             mc:Ignorable="d" 
+             d:DesignHeight="700" d:DesignWidth="1270">
+    <Grid>
+        <Border HorizontalAlignment="Stretch" VerticalAlignment="Stretch" BorderBrush="#cecece"
+ Background="#cccccc" Opacity="0.3" Cursor="Hand" MouseLeftButtonDown="Border_MouseLeftButtonDown" />
+        <Border Background="White" Width="900" 
+                    Height="450" CornerRadius="7">
+            <Border.BitmapEffect>
+                <DropShadowBitmapEffect Color="Black"
+                                Opacity="0.9"
+                                ShadowDepth="5"
+                                Softness=".8"
+                                Direction="-90"
+                                >
+
+                </DropShadowBitmapEffect>
+            </Border.BitmapEffect>
+            <StackPanel Orientation="Vertical" Margin="20">
+                <TextBlock Text="{StaticResource EulaHeader}" Style="{StaticResource BoldHedrTxtStyle}" Margin="0"
+                           HorizontalAlignment="Left"></TextBlock>
+                <Border BorderBrush="#e3e3e3" BorderThickness="1" HorizontalAlignment="Stretch" 
+                        VerticalAlignment="Stretch" Margin="0,10">
+                    <ScrollViewer Height="300" >
+                        <TextBlock Text="{StaticResource EULAString}" Style="{StaticResource CntrlDescTxtStyle}" 
+ HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10" TextAlignment="Left"></TextBlock>
+                    </ScrollViewer>
+                </Border>
+                <Button Content="{StaticResource AcceptLicenseSting}" Style="{StaticResource licenseActivateBtnStyle}"
+                        Width="250" HorizontalAlignment="Right" Margin="0,10" Click="AcceptLicenseButton_Click"></Button>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

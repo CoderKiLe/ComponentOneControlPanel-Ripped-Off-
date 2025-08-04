@@ -1,0 +1,13 @@
+FlexGrid for WinForms: Modernized built-in column filter UI
+
+FlexChart for WinForms: Column radar charts and axis breaks
+
+FlexGrid for WPF: Column freezing on the right and scroll tips
+
+New Conditional Formatting Rules Management UI for WPF
+
+New FlexReport for .NET Standard
+
+New FlexViewer for WinUI (production ready)
+
+FlexGrid for ASP.NET Core & Blazor: Cell freezing on the right and bottom

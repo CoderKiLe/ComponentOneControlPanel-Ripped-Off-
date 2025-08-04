@@ -1,0 +1,51 @@
+﻿<UserControl x:Class="C1.Tools.ComponentOneControlPanel.UserControls.C1LiveUpdaterControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:C1.Tools.ComponentOneControlPanel.UserControls"
+              xmlns:C1="http://schemas.componentone.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:C1.Tools.ComponentOneControlPanel.UserControls"
+             mc:Ignorable="d" 
+             d:DesignHeight="750" d:DesignWidth="1150">
+    <Grid x:Name="mainGrid">
+        <Border HorizontalAlignment="Stretch" VerticalAlignment="Stretch" BorderBrush="#cecece"
+Background="#cccccc" Opacity="0.3" />
+        <Border HorizontalAlignment="Center" VerticalAlignment="Center" Background="White" Height="176" Width="560"
+CornerRadius="7" Visibility="Visible">
+            <Border.BitmapEffect>
+                <DropShadowBitmapEffect Color="Black"
+Opacity="0.9"
+ShadowDepth="5"
+Softness=".8"
+Direction="-90"
+>
+
+                </DropShadowBitmapEffect>
+            </Border.BitmapEffect>
+            <StackPanel Orientation="Vertical" Margin="24" VerticalAlignment="Center">
+                <TextBlock Text="{Binding HeaderText, UpdateSourceTrigger=PropertyChanged, 
+                    RelativeSource={RelativeSource AncestorType={x:Type local:C1LiveUpdaterControl}}}"  Style="{StaticResource TrialHedrTxtStyle}" FontSize="20"
+                            HorizontalAlignment="Center" TextWrapping="Wrap"
+></TextBlock>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,6,20">
+                    <C1:C1ProgressBar Height="20" Value="{Binding ActionProgress, UpdateSourceTrigger=PropertyChanged, 
+    RelativeSource={RelativeSource AncestorType={x:Type local:C1LiveUpdaterControl}}}"
+                   Style="{StaticResource DownloadProgressBarStyle}"
+                  Width="430" >
+                      
+                    </C1:C1ProgressBar>
+                    <Button Width="20" Height="20" Margin="5,0,0,0" HorizontalAlignment="Right" Style="{StaticResource cancelBtnWithElipseStyle}"
+       Click="AbortButton_Click" Visibility="{Binding DisplayAbort,UpdateSourceTrigger=PropertyChanged,Converter={StaticResource spnrVsbCnvrt}}" ></Button>
+                </StackPanel>
+                
+
+            </StackPanel>
+
+
+
+        </Border>
+        <controls:SuccessControl Width="580" Height="296" CloseButtonClicked="SuccessControl_CloseButtonClicked" Visibility="{Binding IsSuccess , UpdateSourceTrigger=PropertyChanged , Converter={StaticResource spnrVsbCnvrt}}"></controls:SuccessControl>
+        <controls:ErrorControl Width="580" Height="296" CloseButtonClicked="SuccessControl_CloseButtonClicked" Visibility="{Binding IsError , UpdateSourceTrigger=PropertyChanged , Converter={StaticResource spnrVsbCnvrt}}"></controls:ErrorControl>
+    </Grid>
+</UserControl>

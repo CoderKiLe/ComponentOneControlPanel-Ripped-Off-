@@ -1,0 +1,67 @@
+[
+  {
+    "Name": "제품",
+    "Level": 0,
+    "SubItems": [
+      {
+        "Name": "설치",
+        "ActionName": "Install",
+        "Level": 1
+      },
+      {
+        "Name": "빌드 저장소",
+        "ActionName": "Builds",
+        "Level": 1
+      },
+      {
+        "Name": "앱 및 도구",
+        "ActionName": "AppsAndTools",
+        "Level": 1
+      }
+    ]
+  },
+  {
+    "Name": "활동",
+    "ActionName": "Activities",
+    "Level": 0
+  },
+  {
+    "Name": "라이센스",
+    "Level": 0,
+    "SubItems": [
+      {
+        "Name": "활성화",
+        "ActionName": "ActivateLicense",
+        "Level": 1
+      },
+      {
+        "Name": "비활성화",
+        "ActionName": "DeActivateLicense",
+        "Level": 1
+      }
+    ]
+  },
+  {
+    "Name": "지원",
+    "Level": 0,
+    "SubItems": [
+      {
+        "Name": "전화 지원",
+        "ActionName": "PhoneSupport",
+        "Level": 1,
+        "LaunchExe": "https://www.mescius.co.kr/contactus"
+      },
+      {
+        "Name": "포럼",
+        "ActionName": "Forums",
+        "Level": 1,
+        "LaunchExe": "https://dev.mescius.co.kr/"
+      }
+    ]
+  },
+  {
+    "Name": "샘플 탐색기",
+    "ActionName": "SamplesExplorer",
+    "Level": 0
+  }
+]

@@ -1,0 +1,552 @@
+﻿<Window
+    x:Class="C1.Tools.ComponentOneControlPanel.Windows.FullVersionWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c1="http://schemas.componentone.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:C1.Tools.ComponentOneControlPanel.UserControls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:C1.Tools.ComponentOneControlPanel.Windows"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="C1ControlPanel"
+    Width="1270"
+    MinWidth="1270"
+    d:Height="700"
+    d:Width="1100"
+    MouseDown="Window_MouseDown"
+    Style="{StaticResource appWindowStyle}"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    </Window.Resources>
+    <Border Style="{StaticResource windowBorder}">
+        <Grid>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="5*" />
+                    <RowDefinition Height="56*" />
+                    <RowDefinition Height="25" />
+                    <RowDefinition Height="36" />
+                    <RowDefinition Height="13*" />
+                </Grid.RowDefinitions>
+                <controls:WindowsHeaderWithSettings
+                    ActionButtonClicked="WindowHeader_ActionButtonClicked"
+                    SettingsButtonClicked="WindowsHeaderWithSettings_SettingsButtonClicked"
+                    UserButtonClicked="WindowsHeaderWithSettings_UserButtonClicked" />
+
+                <StackPanel
+                    Grid.Row="1"
+                    Grid.RowSpan="3"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Visibility="{Binding GettingData, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource spnrVsbCnvrt}}">
+                    <controls:AnimatedImage
+                        x:Name="progControl"
+                        Width="100"
+                        Height="100" />
+                    <TextBlock
+                        Margin="0,10"
+                        FontSize="14"
+                        FontWeight="SemiBold"
+                        Style="{StaticResource FooterTextBlockStyle}"
+                        Text="{Binding DownloadDataProgressString}" />
+                </StackPanel>
+                <Grid
+                    Grid.Row="1"
+                    Grid.RowSpan="3"
+                    Visibility="{Binding GettingData, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource mnCntentCnvrt}}">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="250" />
+                        <ColumnDefinition />
+                        <ColumnDefinition Width="300" />
+                    </Grid.ColumnDefinitions>
+                    <Border
+                        Margin="0,0"
+                        Visibility="Visible"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        Background="#FBFBFB">
+                        <StackPanel Orientation="Vertical">
+                            <Button
+                                Width="48"
+                                Height="40"
+                                Margin="16,10,0,10"
+                                HorizontalAlignment="Left"
+                                Click="BackButton_Click"
+                                Style="{StaticResource backButtonStyle}"
+                                Visibility="{Binding ., UpdateSourceTrigger=PropertyChanged, Converter={StaticResource BkBtnVisConvertor}}" />
+                            <c1:C1TreeView
+                                x:Name="featuresTree"
+                                Margin="16,0,0,50"
+                                ExpandMode="Single"
+                                ExpandOnClick="True"
+                                ItemsSource="{Binding FeatureItems}"
+                                Loaded="featuresTree_Loaded"
+                                SelectionChanging="FeatureTreeViewSelectionChanging"
+                                Style="{StaticResource featuresTreeViewStyle}">
+                                <c1:C1TreeView.ItemTemplate>
+                                    <HierarchicalDataTemplate ItemsSource="{Binding SubItems}">
+                                        <Grid
+                                            MouseLeftButtonDown="ActionGrid_MouseLeftButtonDown"
+                                            Tag="{Binding .}"
+                                            Visibility="{Binding IsNotVisible, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource featureVisCnvrt}}">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition />
+                                                <ColumnDefinition Width="20" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock
+                                                MouseLeftButtonDown="ActionTextBlock_MouseLeftButtonDown"
+                                                Style="{StaticResource TreeHeaderTextBlockStyle}"
+                                                Text="{Binding Name}" />
+                                            <Rectangle
+                                                x:Name="imgRect"
+                                                Grid.Column="1"
+                                                Width="14"
+                                                Height="14"
+                                                Margin="0,0,5,0"
+                                                HorizontalAlignment="Left"
+                                                VerticalAlignment="Center"
+                                                Cursor="Hand"
+                                                Visibility="{Binding LaunchExe, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource lnchIcnVsCnvrtr}}">
+                                                <Rectangle.Fill>
+                                                    <DrawingBrush>
+                                                        <DrawingBrush.Drawing>
+                                                            <DrawingGroup Opacity="1">
+                                                                <DrawingGroup.Children>
+                                                                    <DrawingGroup Opacity="0.5">
+                                                                        <DrawingGroup.Children>
+                                                                            <GeometryDrawing Brush="Black" Pen="{x:Null}">
+                                                                                <GeometryDrawing.Geometry>
+                                                                                    <PathGeometry Figures="M373,255.9c8.9,3.7,12.6,10.4,12.1,20.1c-0.5,8.8-0.1,17.7-0.1,26.5c-0.1,10.9-6.5,17.4-17.4,17.4   c-56.3,0-112.6,0.1-168.9-0.1c-4.5,0-5.7,1.1-5.7,5.7c0.1,124.1,0.1,248.2,0,372.4c0,5.1,1.3,6.2,6.3,6.2   c124-0.2,247.9-0.2,371.9,0c5.2,0,6.1-1.4,6.1-6.3c-0.2-55.6-0.1-111.3-0.1-166.9c0-13,6-18.9,18.9-18.9c8.2,0,16.4,0.4,24.5-0.1   c9.8-0.6,16.8,2.9,20.6,12.1c0,72.7,0,145.3,0,218c-2.7,7.8-6.3,14.8-13.2,19.9c-3.9,2.9-8.6,4-12.8,6.1c-153.3,0-306.7,0-460,0   c-4.1-2-8.6-3.1-12.4-5.8c-7.1-5-10.8-12.3-13.6-20.2c0-153.3,0-306.7,0-460c1.9-3.8,2.8-8,5.2-11.7c5-7.6,12.4-11.6,20.8-14.3   C227.7,255.9,300.3,255.9,373,255.9z" FillRule="Nonzero" />
+                                                                                </GeometryDrawing.Geometry>
+                                                                            </GeometryDrawing>
+                                                                            <GeometryDrawing Brush="Black" Pen="{x:Null}">
+                                                                                <GeometryDrawing.Geometry>
+                                                                                    <PathGeometry Figures="M641,435.9c-1.8,2.8-2.9,5.9-5.6,8.1c-6.7,5.7-15.7,5.2-22.5-1.6c-17.7-17.6-35.4-35.3-53-53.1c-2.9-2.9-4.3-3.1-7.2-0.1   c-51.2,51.4-102.4,102.6-153.7,153.9c-10,10-18.1,10-28.2-0.1c-5.9-5.9-11.8-11.8-17.7-17.7c-9.1-9.2-9.2-17.7-0.1-26.8   C404.3,447.3,455.6,396,507,344.8c3.7-3.6,3.3-5.3-0.1-8.7c-16.8-16.4-32.9-33.6-50.1-49.6c-9.8-9.1-11.7-23.5,4.3-30.7   c56,0,112,0,168,0c5.7,2.3,9.7,6.3,12,12C641,323.9,641,379.9,641,435.9z" FillRule="Nonzero" />
+                                                                                </GeometryDrawing.Geometry>
+                                                                            </GeometryDrawing>
+                                                                        </DrawingGroup.Children>
+                                                                    </DrawingGroup>
+                                                                </DrawingGroup.Children>
+                                                            </DrawingGroup>
+                                                        </DrawingBrush.Drawing>
+                                                    </DrawingBrush>
+                                                </Rectangle.Fill>
+                                            </Rectangle>
+                                        </Grid>
+
+                                        <HierarchicalDataTemplate.ItemTemplate>
+                                            <HierarchicalDataTemplate ItemsSource="{Binding SubItems}">
+                                                <Grid
+                                                    Margin="20,0,0,0"
+                                                    MouseLeftButtonDown="ActionGrid_MouseLeftButtonDown"
+                                                    Tag="{Binding .}"
+                                                    Visibility="{Binding IsNotVisible, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource featureVisCnvrt}}">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition />
+                                                        <ColumnDefinition Width="20" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock
+                                                        MouseLeftButtonDown="ActionTextBlock_MouseLeftButtonDown"
+                                                        Style="{StaticResource TreeHeaderTextBlockStyle}"
+                                                        Text="{Binding Name}" />
+                                                    <Rectangle
+                                                        x:Name="imgRect"
+                                                        Grid.Column="1"
+                                                        Width="14"
+                                                        Height="14"
+                                                        Margin="0,0,5,0"
+                                                        HorizontalAlignment="Left"
+                                                        VerticalAlignment="Center"
+                                                        Cursor="Hand"
+                                                        Visibility="{Binding LaunchExe, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource lnchIcnVsCnvrtr}}">
+                                                        <Rectangle.Fill>
+                                                            <DrawingBrush>
+                                                                <DrawingBrush.Drawing>
+                                                                    <DrawingGroup Opacity="1">
+                                                                        <DrawingGroup.Children>
+                                                                            <DrawingGroup Opacity="0.5">
+                                                                                <DrawingGroup.Children>
+                                                                                    <GeometryDrawing Brush="Black" Pen="{x:Null}">
+                                                                                        <GeometryDrawing.Geometry>
+                                                                                            <PathGeometry Figures="M373,255.9c8.9,3.7,12.6,10.4,12.1,20.1c-0.5,8.8-0.1,17.7-0.1,26.5c-0.1,10.9-6.5,17.4-17.4,17.4  c-56.3,0-112.6,0.1-168.9-0.1c-4.5,0-5.7,1.1-5.7,5.7c0.1,124.1,0.1,248.2,0,372.4c0,5.1,1.3,6.2,6.3,6.2  c124-0.2,247.9-0.2,371.9,0c5.2,0,6.1-1.4,6.1-6.3c-0.2-55.6-0.1-111.3-0.1-166.9c0-13,6-18.9,18.9-18.9c8.2,0,16.4,0.4,24.5-0.1  c9.8-0.6,16.8,2.9,20.6,12.1c0,72.7,0,145.3,0,218c-2.7,7.8-6.3,14.8-13.2,19.9c-3.9,2.9-8.6,4-12.8,6.1c-153.3,0-306.7,0-460,0  c-4.1-2-8.6-3.1-12.4-5.8c-7.1-5-10.8-12.3-13.6-20.2c0-153.3,0-306.7,0-460c1.9-3.8,2.8-8,5.2-11.7c5-7.6,12.4-11.6,20.8-14.3  C227.7,255.9,300.3,255.9,373,255.9z" FillRule="Nonzero" />
+                                                                                        </GeometryDrawing.Geometry>
+                                                                                    </GeometryDrawing>
+                                                                                    <GeometryDrawing Brush="Black" Pen="{x:Null}">
+                                                                                        <GeometryDrawing.Geometry>
+                                                                                            <PathGeometry Figures="M641,435.9c-1.8,2.8-2.9,5.9-5.6,8.1c-6.7,5.7-15.7,5.2-22.5-1.6c-17.7-17.6-35.4-35.3-53-53.1c-2.9-2.9-4.3-3.1-7.2-0.1  c-51.2,51.4-102.4,102.6-153.7,153.9c-10,10-18.1,10-28.2-0.1c-5.9-5.9-11.8-11.8-17.7-17.7c-9.1-9.2-9.2-17.7-0.1-26.8  C404.3,447.3,455.6,396,507,344.8c3.7-3.6,3.3-5.3-0.1-8.7c-16.8-16.4-32.9-33.6-50.1-49.6c-9.8-9.1-11.7-23.5,4.3-30.7  c56,0,112,0,168,0c5.7,2.3,9.7,6.3,12,12C641,323.9,641,379.9,641,435.9z" FillRule="Nonzero" />
+                                                                                        </GeometryDrawing.Geometry>
+                                                                                    </GeometryDrawing>
+                                                                                </DrawingGroup.Children>
+                                                                            </DrawingGroup>
+                                                                        </DrawingGroup.Children>
+                                                                    </DrawingGroup>
+                                                                </DrawingBrush.Drawing>
+                                                            </DrawingBrush>
+                                                        </Rectangle.Fill>
+                                                    </Rectangle>
+                                                </Grid>
+                                            </HierarchicalDataTemplate>
+                                        </HierarchicalDataTemplate.ItemTemplate>
+                                    </HierarchicalDataTemplate>
+                                </c1:C1TreeView.ItemTemplate>
+                            </c1:C1TreeView>
+                        </StackPanel>
+
+                    </Border>
+                    <!--  Main Display  -->
+                    <Grid
+                        Grid.Column="1"
+                        Margin="0,50,0,0"
+                        Visibility="{Binding SelectedView, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource fullVerCntCnvrt}, ConverterParameter='Install'}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition />
+                            <RowDefinition Height="36" />
+                        </Grid.RowDefinitions>
+                        <c1:C1TabControl
+                            ItemContainerStyle="{StaticResource C1TabControlItemContainerStyle}"
+                            ItemsSource="{Binding GroupedEditions}"
+                            Style="{StaticResource C1TabControlStyle}">
+                            <c1:C1TabControl.ContentTemplate>
+                                <DataTemplate>
+                                    <c1:C1ScrollViewer Style="{StaticResource CustomizedC1ScrollViewerStyle}">
+                                        <c1:C1TileListBox
+                                            x:Name="EditionsTile"
+                                            BorderBrush="Transparent"
+                                            ItemsSource="{Binding Editions}"
+                                            MouseOverBrush="Transparent"
+                                            PreviewMouseWheel="EditionsTile_PreviewMouseWheel"
+                                            SelectedBackground="Transparent"
+                                            SelectionMode="None">
+                                            <c1:C1TileListBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <c1:C1Tile
+                                                        Width="299"
+                                                        Height="189"
+                                                        Margin="0,10,10,0"
+                                                        Style="{Binding IsInstallable, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource edTlEnCnvrt}}" />
+                                                </DataTemplate>
+                                            </c1:C1TileListBox.ItemTemplate>
+                                        </c1:C1TileListBox>
+
+                                    </c1:C1ScrollViewer>
+                                </DataTemplate>
+                            </c1:C1TabControl.ContentTemplate>
+                        </c1:C1TabControl>
+
+                        <StackPanel
+                            Grid.Row="3"
+                            HorizontalAlignment="Center"
+                            Orientation="Horizontal">
+                            <Button
+                                Margin="5,0"
+                                Click="ProceedButton_Click"
+                                Content="{StaticResource UpdateControlsString}">
+                                <Button.Style>
+                                    <MultiBinding Converter="{StaticResource instlBtnCnvrt}">
+                                        <Binding Path="EditionList" />
+                                        <Binding Path="IsEditionChecked" />
+                                    </MultiBinding>
+                                </Button.Style>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                    <Border
+                        Grid.Column="1"
+                        Margin="0,50,0,0"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        Visibility="{Binding SelectedView, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource fullVerCntCnvrt}, ConverterParameter='Activities'}">
+                        <StackPanel Orientation="Vertical">
+                            <Border
+                                Margin="0,0,0,0"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                BorderBrush="#e3e3e3"
+                                BorderThickness="0,0,0,1">
+                                <TextBlock
+                                    Height="36"
+                                    Margin="15,0,0,0"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    FontSize="18"
+                                    Style="{StaticResource BoldHedrTxtStyle}"
+                                    Text="{StaticResource ActivityLogTxt}" />
+                            </Border>
+
+                            <ScrollViewer Height="500">
+                                <ItemsControl ItemsSource="{Binding Activities}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Orientation="Vertical" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <controls:YearGroupedActivityControl DisplayActivity="{Binding .}" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </StackPanel>
+
+
+                    </Border>
+                    <Border
+                        Grid.Column="1"
+                        Margin="30,50,0,0"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        Visibility="{Binding SelectedView, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource fullVerCntCnvrt}, ConverterParameter='ActivateLicense'}">
+                        <controls:LicenseActivateControl
+                            x:Name="actvtLcnseCntrl"
+                            OperationEnded="LicenseActivateControl_OperationEnded"
+                            OperationStarted="LicenseActivateControl_OperationStarted" />
+
+                    </Border>
+                    <Border
+                        Grid.Column="1"
+                        Grid.ColumnSpan="2"
+                        Margin="30,50,0,0"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        Visibility="{Binding SelectedView, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource fullVerCntCnvrt}, ConverterParameter='Builds'}">
+                        <c1:C1ScrollViewer x:Name="liveScrollViewer" Style="{StaticResource CustomizedC1ScrollViewerStyle}">
+                            <controls:BuildRepository
+                                C1Lives="{Binding C1Lives}"
+                                DisplayUpdate="BuildRepository_DisplayUpdate"
+                                PreviewMouseWheel="BuildRepository_PreviewMouseWheel" />
+                        </c1:C1ScrollViewer>
+                    </Border>
+                    <Border
+                        Grid.Column="1"
+                        Grid.ColumnSpan="2"
+                        Margin="30,50,0,0"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        Visibility="{Binding SelectedView, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource fullVerCntCnvrt}, ConverterParameter='AppsAndTools'}">
+                        <c1:C1ScrollViewer x:Name="appsScrollViewer" Style="{StaticResource CustomizedC1ScrollViewerStyle}">
+                            <controls:AppsContainer C1Apps="{Binding C1Apps}" PreviewMouseWheel="AppsContainer_PreviewMouseWheel" />
+                        </c1:C1ScrollViewer>
+
+
+                    </Border>
+                    <Border
+                        Grid.Column="2"
+                        Margin="15,50,15,0"
+                        BorderBrush="#e3e3e3"
+                        BorderThickness="1,0,0,0"
+                        Visibility="{Binding SelectedView, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource ltnwsVsCnvrt}, ConverterParameter='Builds'}">
+                        <StackPanel Background="White" Orientation="Vertical">
+                            <TextBlock
+                                Margin="10,0,0,0"
+                                HorizontalAlignment="Left"
+                                FontSize="20"
+                                Style="{StaticResource BoldHedrTxtStyle}"
+                                Text="{StaticResource latestNewsText}" />
+                            <TextBlock
+                                Margin="10,15,10,0"
+                                HorizontalAlignment="Left"
+                                FontSize="13"
+                                Style="{StaticResource CntrlDescTxtStyle}"
+                                Text="{Binding LatestNews}"
+                                TextAlignment="Left" />
+                        </StackPanel>
+
+                    </Border>
+                    <Border
+                        Grid.Column="2"
+                        Margin="15,50,15,0"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        Panel.ZIndex="1000"
+                        Background="White">
+                        <Border.Visibility>
+                            <MultiBinding Converter="{StaticResource optVisCnvrt}">
+                                <Binding Path="EditionList" />
+                                <Binding Path="IsEditionChecked" />
+                                <Binding Path="SelectedView" />
+                            </MultiBinding>
+                        </Border.Visibility>
+                        <controls:InstallOptionsControl
+                            x:Name="optionsCntrol"
+                            CommonInstallItems="{Binding CommonInstallationItemList}"
+                            Editions="{Binding EditionList}" />
+
+                    </Border>
+                </Grid>
+
+                <Grid Grid.Row="4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="250" />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <Border
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        Background="{Binding GettingData, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource footerClrCnvrt}}">
+                        <StackPanel Margin="37,17,0,0">
+                            <Button Style="{StaticResource logoBtnStyle}" />
+                            <Border Height="7px" />
+                            <TextBlock Style="{StaticResource FooterTextBlockStyle}" Text="{Binding VersionTxt}" />
+                            <TextBlock Style="{StaticResource FooterTextBlockStyle}" Text="{StaticResource Copyright}" />
+                            <StackPanel Style="{StaticResource contactPanel}">
+                                <TextBlock Style="{StaticResource FooterTextBlockStyle}" Text="{StaticResource CallString}" />
+                                <Button
+                                    Click="ContactUsButton_Click"
+                                    Content="{StaticResource ContactUsString}"
+                                    Style="{StaticResource ContactUsBtnStyle}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <!--  Bottom status bar  -->
+                    <Canvas Grid.Column="1" Visibility="{Binding ShowUpdateCheckingProgressbar, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource BoolToVis}}">
+                        <c1:C1ProgressBar
+                            Name="pbUpdateChecking"
+                            Canvas.Right="25"
+                            Canvas.Bottom="3"
+                            Width="100"
+                            Height="7"
+                            HorizontalAlignment="Stretch"
+                            CornerRadius="3"
+                            Maximum="100" />
+                    </Canvas>
+                    <Canvas Grid.Column="1" Visibility="{Binding ShowNewContentAvailableMsg, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource BoolToVis}}">
+                        <TextBox
+                            Canvas.Left="20"
+                            Canvas.Bottom="10"
+                            Style="{StaticResource newContentAvailableCTxtBoxStyle}" />
+                    </Canvas>
+                    <Canvas Grid.Column="1" Visibility="{Binding ShowNewVersionAvailableBtn, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource BoolToVis}}">
+                        <Button
+                            Canvas.Right="20"
+                            Canvas.Bottom="10"
+                            Click="UpdateButton_Click"
+                            Style="{StaticResource bottomStatusBarStyle}" />
+                    </Canvas>
+                </Grid>
+
+            </Grid>
+            <controls:InstallActionControl
+                x:Name="actionControl"
+                Margin="0,50,0,0"
+                CloseButtonClicked="actionControl_CloseButtonClicked"
+                Editions="{Binding EditionList}"
+                OperationCompleted="actionControl_OperationCompleted"
+                ViewLogClicked="InstallActionControl_ViewLogClicked"
+                Visibility="{Binding InstallUninstallProgress, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource spnrVsbCnvrt}}" />
+            <controls:ErrorControl
+                Margin="0,50,0,0"
+                CloseButtonClicked="ErrorControl_CloseButtonClicked"
+                ErrorMessage="{Binding ErrorMessage}"
+                Visibility="{Binding ShowError, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource spnrVsbCnvrt}}" />
+            <controls:LogViewerControl
+                Margin="0,50,0,0"
+                ButtonClicked="LogViewerControl_ButtonClicked"
+                OperationLogs="{Binding OperationLogs}"
+                Visibility="{Binding ViewLog, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource spnrVsbCnvrt}}" />
+            <controls:CommonInstalaltionControl
+                x:Name="commonActionControl"
+                Margin="0,50,0,0"
+                HeaderText="{StaticResource InstCommonTxt}"
+                Visibility="{Binding InstallCommonFiles, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource spnrVsbCnvrt}}" />
+            <controls:UpdatingVSControl
+                Margin="0,50,0,0"
+                CloseClicked="UpdatingVSControl_CloseClicked"
+                Visibility="{Binding ShowUpdateVS, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource spnrVsbCnvrt}}" />
+            <controls:AppUpdaterControl
+                Margin="0,50,0,0"
+                AbortApp="AppUpdaterControl_AbortApp"
+                HideInstall="AppUpdaterControl_HideInstall"
+                ViewLog="AppUpdaterControl_ViewLog"
+                Visibility="{Binding IsAppUpdating, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource spnrVsbCnvrt}}" />
+            <controls:FullVersionDisplayControl
+                Margin="0,50,0,0"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                CloseButtonClicked="FullVersionDisplayControl_CloseButtonClicked">
+                <controls:FullVersionDisplayControl.Visibility>
+                    <MultiBinding Converter="{StaticResource flVrsnBnrVsCnvrt}">
+                        <Binding Path="GettingData" />
+                        <Binding Path="FirstTimeViewed" />
+                    </MultiBinding>
+                </controls:FullVersionDisplayControl.Visibility>
+            </controls:FullVersionDisplayControl>
+            <controls:C1LiveUpdateControl
+                Margin="0,50,0,0"
+                ActionableC1Live="{Binding UpdateAbleC1Live}"
+                DownloadLiveZip="C1LiveUpdateControl_DownloadLiveZip"
+                HideUpdate="C1LiveUpdateControl_HideUpdate"
+                UpdateAborted="C1LiveUpdateControl_UpdateAborted"
+                UpdateFailed="C1LiveUpdateControl_UpdateFailed"
+                UpdateStarted="C1LiveUpdateControl_UpdateStarted"
+                UpdateSucceeded="C1LiveUpdateControl_UpdateSucceeded"
+                ViewLogClicked="C1LiveUpdateControl_ViewLogClicked"
+                Visibility="{Binding UpdateC1Live, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource spnrVsbCnvrt}}" />
+            <controls:C1LiveUpdaterControl
+                x:Name="c1LiveUpdater"
+                Margin="0,50,0,0"
+                CloseDisplay="c1LiveUpdater_CloseDisplay"
+                Visibility="{Binding C1LiveUpdating, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource spnrVsbCnvrt}}" />
+            <Grid Margin="0,50,0,0" Visibility="{Binding PerformExtraAction, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource spnrVsbCnvrt}}">
+                <Border
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    Background="#cccccc"
+                    BorderBrush="#cecece"
+                    Opacity="0.3" />
+                <Border
+                    Width="611"
+                    Height="250"
+                    Background="White"
+                    BorderBrush="#757575"
+                    BorderThickness="1"
+                    CornerRadius="7">
+                    <StackPanel
+                        Margin="20"
+                        HorizontalAlignment="Center"
+                        Orientation="Vertical">
+                        <controls:AnimatedImage
+                            x:Name="extraActionProgressControl"
+                            Width="100"
+                            Height="100"
+                            Margin="0,10,0,0" />
+                        <TextBlock
+                            Margin="0,10,0,0"
+                            Padding="10"
+                            Background="White"
+                            FontSize="24"
+                            Style="{StaticResource CntrlDescTxtStyle}"
+                            Text="{StaticResource actvLcsnProgrsTxt}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+            <controls:DisplayEULAControl
+                Margin="0,50,0,0"
+                EulaAccepted="DisplayEULAControl_EulaAccepted"
+                EulaClosed="DisplayEULAControl_EulaClosed"
+                Visibility="{Binding DisplayEula, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource spnrVsbCnvrt}}" />
+            <controls:SettingsControl
+                Margin="0,50,0,0"
+                Loaded="SettingsControl_Loaded"
+                SettingsClosed="SettingsControl_SettingsClosed"
+                SettingsUpdateCompleted="SettingsControl_SettingsUpdateCompleted"
+                Visibility="{Binding DisplaySettings, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource spnrVsbCnvrt}}" />
+            <controls:LoggedInUserControl
+                Margin="0,50,0,0"
+                LoggedInUserClosed="LoggedInUserControl_LoggedInUserClosed"
+                LoggedOut="LoggedInUserControl_LoggedOut"
+                Visibility="{Binding DisplayUser, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource spnrVsbCnvrt}}" />
+            <controls:AlertDialog
+                x:Name="alertDialog"
+                Title="{Binding AlertDialogTitle}"
+                Message="{Binding AlertDialogMessage}"
+                NegativeButtonClicked="AlertDialog_NegativeButtonClicked"
+                NegativeButtonText="{StaticResource cancelBtnTxt}"
+                PositiveButtonText="{Binding PositiveButtonText}"
+                Visibility="{Binding ShowAlertDialog, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource BoolToVis}}" />
+        </Grid>
+    </Border>
+</Window>

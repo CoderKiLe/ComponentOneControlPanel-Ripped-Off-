@@ -1,0 +1,15 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="DataFileEncryptor.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="DecryptedFile" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">C:\Users\phunt\source\repos\c1-installer\ComponentOneControlPanel\UpdatedDesign\ComponentOneControlPanel\ComponentOneControlPanel\files\c1ControlPanelEN.json</Value>
+    </Setting>
+    <Setting Name="EncryptedFile" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">C:\Users\phunt\Desktop\test\c1ControlPanelEN.json</Value>
+    </Setting>
+    <Setting Name="ExeJsonFile" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">C:\Users\phunt\Desktop\test\c1controlPanelexe.json</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

@@ -1,0 +1,181 @@
+﻿<Window x:Class="C1.Tools.ComponentOneControlPanel.Windows.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:C1.Tools.ComponentOneControlPanel.Windows"
+        xmlns:controls="clr-namespace:C1.Tools.ComponentOneControlPanel.UserControls"
+        xmlns:C1="http://schemas.componentone.com/winfx/2006/xaml"
+        mc:Ignorable="d"
+        Title="C1ControlPanel" Style="{StaticResource appWindowStyle}" WindowStartupLocation="CenterScreen" MouseDown="Window_MouseDown"
+        d:Height="2900" d:Width="1100">
+    <Border Style="{StaticResource windowBorder}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="46*"></RowDefinition>
+                <RowDefinition Height="26*"></RowDefinition>
+                <RowDefinition Height="493*"/>
+                <RowDefinition Height="25"></RowDefinition>
+                <RowDefinition Height="36" ></RowDefinition>
+                <RowDefinition Height="121*"></RowDefinition>
+            </Grid.RowDefinitions>
+            <controls:WindowHeader ActionButtonClicked="WindowHeader_ActionButtonClicked"></controls:WindowHeader>
+            <Grid Grid.Row="2" Grid.RowSpan="2" 
+                        Margin="159,63,62,14" Visibility="{Binding IsProcessing , 
+                UpdateSourceTrigger=PropertyChanged , Converter={StaticResource mnCntentCnvrt}}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition></ColumnDefinition>
+                    <ColumnDefinition Width="412"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Vertical" Margin="0,35,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton Style="{StaticResource rdBtnStyle}" Tag="0" IsChecked="True" Checked="FeatureRadioButton_Checked" Content="{StaticResource loginStr}"></RadioButton>
+                        <RadioButton Style="{StaticResource rdBtnStyle}" Tag="1" Checked="FeatureRadioButton_Checked" Content="{StaticResource registerStr}"
+                                     Margin="10,0,0,0"></RadioButton>
+                    </StackPanel>
+                    <StackPanel Orientation="Vertical" Margin="0,23,0,0" 
+                                Visibility="{Binding Feature,UpdateSourceTrigger=PropertyChanged,Converter={StaticResource lgnRegVisCnvrtr},
+ConverterParameter='0'}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{StaticResource eml1Str}" Style="{StaticResource CntrlDescTxtStyle}" Margin="0"
+HorizontalAlignment="Left"  ></TextBlock>
+                            <TextBlock Text="{Binding ErrorEmail}" Style="{StaticResource CntrlDescTxtStyle}" Margin="40,0,0,0"
+HorizontalAlignment="Left" Foreground="Red" Visibility="{Binding IsInvalidEmail,UpdateSourceTrigger=PropertyChanged,Converter={StaticResource spnrVsbCnvrt}}" ></TextBlock>
+                        </StackPanel>
+
+                        <TextBox Margin="0,8,0,0" Height="32" Width="377" Style="{StaticResource dataTxtBoxStyle}"
+              HorizontalAlignment="Left" Text="{Binding EmailAddress,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"></TextBox>
+                        <StackPanel Orientation="Horizontal" Margin="0,23,0,0">
+                            <TextBlock Text="{StaticResource pswrdStr}" Style="{StaticResource CntrlDescTxtStyle}" Margin="0"
+HorizontalAlignment="Left" ></TextBlock>
+                            <TextBlock Text="{Binding ErrorPassWord}" Style="{StaticResource CntrlDescTxtStyle}" Margin="20,0,0,0"
+HorizontalAlignment="Left" Foreground="Red" Visibility="{Binding IsInvalidPassword,UpdateSourceTrigger=PropertyChanged,Converter={StaticResource spnrVsbCnvrt}}" ></TextBlock>
+                        </StackPanel>
+
+                        <PasswordBox Margin="0,8,0,0" Height="32" Width="377" Style="{StaticResource passwordTxtBoxStyle}"
+              HorizontalAlignment="Left" PasswordChanged="PasswordBox_PasswordChanged" x:Name="lgnPswrdBx" ></PasswordBox>
+                        <Button  Content="{StaticResource loginStr}"
+                                Margin="0,23,0,22" Width="120" HorizontalAlignment="Left" Click="LoginButton_Click">
+                            <Button.Style>
+                                <MultiBinding Converter="{StaticResource lgnBtnStlCnvrt}">
+                                    <Binding Path="EmailAddress"></Binding>
+                                    <Binding Path="PassWord"></Binding>
+                                </MultiBinding>
+                            </Button.Style>
+                        </Button>
+                        <Button Style="{StaticResource HyperLinkBtnStyle}" Content="{StaticResource annonStr}"
+                                HorizontalAlignment="Left" Foreground="#005FBB" Click="ProceedAnonymousButton_Click"></Button>
+                    </StackPanel>
+                    <C1:C1ScrollViewer Style="{StaticResource CustomizedC1ScrollViewerStyle}" Visibility="{Binding Feature,UpdateSourceTrigger=PropertyChanged,Converter={StaticResource lgnRegVisCnvrtr},
+ConverterParameter='1'}" Margin="0,23,50,0" Height="370" x:Name="regscrollViewer">
+                        <StackPanel Orientation="Vertical">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{StaticResource eml1Str}" Style="{StaticResource CntrlDescTxtStyle}" Margin="0"
+HorizontalAlignment="Left"  ></TextBlock>
+                                <TextBlock Text="{Binding ErrorEmail}" Style="{StaticResource CntrlDescTxtStyle}" Margin="40,0,0,0"
+HorizontalAlignment="Left" Foreground="Red" Visibility="{Binding IsInvalidEmail,UpdateSourceTrigger=PropertyChanged,Converter={StaticResource spnrVsbCnvrt}}" ></TextBlock>
+                            </StackPanel>
+                            <TextBox Margin="0,8,0,0" Height="32" Width="377" Style="{StaticResource dataTxtBoxStyle}"
+              HorizontalAlignment="Left" Text="{Binding EmailAddress,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"></TextBox>
+                            <StackPanel Orientation="Horizontal" Margin="0,23,0,0">
+                                <TextBlock Text="{StaticResource pswrdStr}" Style="{StaticResource CntrlDescTxtStyle}" Margin="0"
+HorizontalAlignment="Left" ></TextBlock>
+                                <TextBlock Text="{Binding ErrorPassWord}" Style="{StaticResource CntrlDescTxtStyle}" Margin="20,0,0,0"
+HorizontalAlignment="Left" Foreground="Red" Visibility="{Binding IsInvalidPassword,UpdateSourceTrigger=PropertyChanged,Converter={StaticResource spnrVsbCnvrt}}" ></TextBlock>
+                            </StackPanel>
+
+                            <PasswordBox Margin="0,8,0,0" Height="32" Width="377" Style="{StaticResource passwordTxtBoxStyle}"
+              HorizontalAlignment="Left" PasswordChanged="PasswordBox_PasswordChanged" x:Name="regPswrdBx" ></PasswordBox>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,23,0,0">
+                                <TextBlock Text="{StaticResource ConfirmPasswordUI}" Style="{StaticResource CntrlDescTxtStyle}" Margin="0"
+HorizontalAlignment="Left" ></TextBlock>
+                                <TextBlock Text="{StaticResource PswrdConfmPswrd}" Style="{StaticResource CntrlDescTxtStyle}" Margin="20,0,0,0"
+HorizontalAlignment="Left" Foreground="Red" Visibility="{Binding IsUnMatchedPassWord,UpdateSourceTrigger=PropertyChanged,Converter={StaticResource spnrVsbCnvrt}}" ></TextBlock>
+                            </StackPanel>
+                            <PasswordBox Margin="0,8,0,0" x:Name="cnfmPaswrdBx" Height="32" Width="377" Style="{StaticResource passwordTxtBoxStyle}"
+HorizontalAlignment="Left" PasswordChanged="PasswordBox_PasswordChanged" Tag="1" ></PasswordBox>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,23,0,0">
+                                <TextBlock Text="{StaticResource fstNmStr}" Style="{StaticResource CntrlDescTxtStyle}" Margin="0"
+HorizontalAlignment="Left"  ></TextBlock>
+                                
+                            </StackPanel>
+                            <TextBox Margin="0,8,0,0" Height="32" Width="377" Style="{StaticResource dataTxtBoxStyle}"
+              HorizontalAlignment="Left" Text="{Binding FirstName,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"></TextBox>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,23,0,0">
+                                <TextBlock Text="{StaticResource lNmStr}" Style="{StaticResource CntrlDescTxtStyle}" Margin="0"
+HorizontalAlignment="Left"  ></TextBlock>
+                               
+                            </StackPanel>
+                            <TextBox Margin="0,8,0,0" Height="32" Width="377" Style="{StaticResource dataTxtBoxStyle}"
+              HorizontalAlignment="Left" Text="{Binding LastName,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"></TextBox>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,23,0,0">
+                                <TextBlock Text="{StaticResource companyStr}" Style="{StaticResource CntrlDescTxtStyle}" Margin="0"
+HorizontalAlignment="Left"  ></TextBlock>
+                                
+                            </StackPanel>
+                            <TextBox Margin="0,8,0,0" Height="32" Width="377" Style="{StaticResource dataTxtBoxStyle}"
+              HorizontalAlignment="Left" Text="{Binding CompanyName,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"></TextBox>
+
+                            <Button  Content="{StaticResource crtAccStr}"
+                                Margin="0,23,0,22" Width="120" HorizontalAlignment="Left" Click="CreateUserButton_Click">
+                                <Button.Style>
+                                    <MultiBinding Converter="{StaticResource regBtnCnvrt}">
+                                        <Binding Path="EmailAddress"></Binding>
+                                        <Binding Path="PassWord"></Binding>
+                                        <Binding Path="ConfirmPassWord"></Binding>
+                                        <Binding Path="FirstName"></Binding>
+                                        <Binding Path="LastName"></Binding>
+                                        <Binding Path="CompanyName"></Binding>
+                                    </MultiBinding>
+                                </Button.Style>
+                            </Button>
+                            <Button Style="{StaticResource HyperLinkBtnStyle}" Content="{StaticResource annonStr}"
+                                HorizontalAlignment="Left" Foreground="#005FBB" Click="ProceedAnonymousButton_Click"
+                                    Margin="0,0,0,10"></Button>
+                        </StackPanel>
+                    </C1:C1ScrollViewer>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Vertical"
+                            >
+                    <TextBlock Text="{StaticResource cnSalesStr}" Style="{StaticResource BoldHedrTxtStyle}"
+                               HorizontalAlignment="Left" Margin="0" FontSize="32" Foreground="#1c1c1c"
+                               Height="92" Padding="0,15"></TextBlock>
+                    <TextBlock Text="{StaticResource salesAdd1Str}" Style="{StaticResource CntrlDescTxtStyle}"
+                               Margin="0" HorizontalAlignment="Left" FontSize="14" Height="20"></TextBlock>
+                    <TextBlock Text="{StaticResource telSalesStr}" Style="{StaticResource CntrlDescTxtStyle}"
+           Margin="0" HorizontalAlignment="Left" FontSize="14" Height="20"></TextBlock>
+                    <TextBlock Text="{StaticResource faxSalesStr}" Style="{StaticResource CntrlDescTxtStyle}"
+           Margin="0" HorizontalAlignment="Left" FontSize="14" Height="20">
+                    </TextBlock>
+                    <StackPanel Orientation="Horizontal" Margin="0,15,0,0">
+                        <TextBlock Text="{StaticResource eml1Str}" Style="{StaticResource CntrlDescTxtStyle}"
+Margin="0" HorizontalAlignment="Left" FontSize="14" Height="20">
+                        </TextBlock>
+                        <Button Content="{StaticResource emlsales}" Style="{StaticResource ContactUsBtnStyle}" Click="MailToButton_Click"
+>
+                        </Button>
+                    </StackPanel>
+                    <TextBlock Text="{StaticResource forWTxt}" Style="{StaticResource CntrlDescTxtStyle}"
+ HorizontalAlignment="Left" FontSize="14" Height="20" Margin="0,15,0,0"></TextBlock>
+                    <Button Content="{StaticResource emlWeb}" Style="{StaticResource ContactUsBtnStyle}"
+HorizontalAlignment="Left" Margin="0" Click="MailToButton_Click" ></Button>
+                    <Button Style="{StaticResource licenseActivateBtnStyle}" Content="{StaticResource opnTckStr}"
+                            Margin="0,32,0,0" Width="120" HorizontalAlignment="Left" Click="OpenTicketButton_Click"></Button>
+                </StackPanel>
+            </Grid>
+            <StackPanel Grid.Row="2" Grid.RowSpan="2" HorizontalAlignment="Center" VerticalAlignment="Center" 
+                        Visibility="{Binding IsProcessing , UpdateSourceTrigger=PropertyChanged , Converter={StaticResource spnrVsbCnvrt}}">
+                <controls:AnimatedImage x:Name="progControl" 
+Height="100" Width="100" 
+                                   
+/>
+
+            </StackPanel>
+            <controls:WindowFooter Grid.Row="4" Margin="0,36,0,0" Grid.RowSpan="2" Loaded="WindowFooter_Loaded"></controls:WindowFooter>
+        </Grid>
+    </Border>
+</Window>

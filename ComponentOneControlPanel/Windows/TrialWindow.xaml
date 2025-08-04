@@ -1,0 +1,139 @@
+﻿<Window
+    x:Class="C1.Tools.ComponentOneControlPanel.Windows.TrialWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:C1="http://schemas.componentone.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:C1.Tools.ComponentOneControlPanel.UserControls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:C1.Tools.ComponentOneControlPanel.Windows"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="C1ControlPanel"
+    d:Height="700"
+    d:Width="1100"
+    MouseDown="Window_MouseDown"
+    Style="{StaticResource appWindowStyle}"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    <Border Style="{StaticResource windowBorder}">
+        <Grid>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="5*" />
+                    <RowDefinition Height="56*" />
+                    <RowDefinition Height="25" />
+                    <RowDefinition Height="36" />
+                    <RowDefinition Height="13*" />
+                </Grid.RowDefinitions>
+                <controls:WindowHeader ActionButtonClicked="WindowHeader_ActionButtonClicked" />
+                <StackPanel
+                    Grid.Row="1"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Visibility="{Binding GettingData, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource spnrVsbCnvrt}}">
+                    <controls:AnimatedImage
+                        x:Name="progControl"
+                        Width="100"
+                        Height="100" />
+                    <TextBlock
+                        Margin="0,10"
+                        FontSize="14"
+                        FontWeight="SemiBold"
+                        Style="{StaticResource FooterTextBlockStyle}"
+                        Text="{Binding DownloadDataProgressString}" />
+                </StackPanel>
+                <Grid
+                    x:Name="functionGrid"
+                    Grid.Row="1"
+                    Visibility="{Binding GettingData, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource mnCntentCnvrt}}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="9*" />
+                        <RowDefinition Height="7*" />
+                        <RowDefinition Height="40*" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Style="{StaticResource TrialHedrTxtStyle}" Text="{StaticResource FreeTrialString}" />
+                    <TextBlock
+                        Grid.Row="1"
+                        Style="{StaticResource CntrlDescTxtStyle}"
+                        Text="{StaticResource C1ControlsDescriptionString}" />
+                    <C1:C1ScrollViewer
+                        x:Name="c1ScrollViewer"
+                        Grid.Row="2"
+                        Width="950"
+                        Margin="0,20,0,0"
+                        HorizontalContentAlignment="Center"
+                        Style="{StaticResource CustomizedC1ScrollViewerStyle}">
+                        <C1:C1TileListBox
+                            x:Name="EditionsTile"
+                            BorderBrush="Transparent"
+                            ItemsSource="{Binding EditionList}"
+                            MouseOverBrush="Transparent"
+                            PreviewMouseWheel="EditionsTile_PreviewMouseWheel"
+                            SelectedBackground="Transparent"
+                            SelectionMode="None">
+                            <C1:C1TileListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <C1:C1Tile
+                                        Width="300"
+                                        Height="145"
+                                        Style="{StaticResource TrialC1TileStyle}" />
+                                </DataTemplate>
+                            </C1:C1TileListBox.ItemTemplate>
+                        </C1:C1TileListBox>
+
+
+                    </C1:C1ScrollViewer>
+                </Grid>
+
+                <StackPanel
+                    Grid.Row="3"
+                    HorizontalAlignment="Center"
+                    Orientation="Horizontal"
+                    Visibility="{Binding GettingData, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource mnCntentCnvrt}}">
+                    <Button Click="ProceedButton_Click" Content="{StaticResource ProceedTrialString}">
+                        <Button.Style>
+                            <MultiBinding Converter="{StaticResource instlBtnCnvrt}" ConverterParameter="IsTrial">
+                                <Binding Path="EditionList" />
+                                <Binding Path="IsEditionChecked" />
+                            </MultiBinding>
+                        </Button.Style>
+                    </Button>
+                    <Button
+                        Margin="5,0"
+                        Click="OpenFullVersionButton_Click"
+                        Content="{StaticResource FullVersionString}"
+                        Style="{StaticResource actionBtnlowPriortyStyle}" />
+                </StackPanel>
+
+                <controls:WindowFooter Grid.Row="4" />
+            </Grid>
+            <controls:InstallActionControl
+                x:Name="actionControl"
+                Margin="0,50,0,0"
+                CloseButtonClicked="actionControl_CloseButtonClicked"
+                Editions="{Binding EditionList}"
+                OperationCompleted="actionControl_OperationCompleted"
+                ViewLogClicked="InstallActionControl_ViewLogClicked"
+                Visibility="{Binding InstallUninstallProgress, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource spnrVsbCnvrt}}" />
+            <controls:LogViewerControl
+                Margin="0,50,0,0"
+                ButtonClicked="CustomButton_ButtonClicked"
+                OperationLogs="{Binding OperationLogs}"
+                Visibility="{Binding ViewLog, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource spnrVsbCnvrt}}" />
+            <controls:ErrorControl
+                Margin="0,50,0,0"
+                CloseButtonClicked="ErrorControl_CloseButtonClicked"
+                ErrorMessage="{Binding ErrorMessage}"
+                Visibility="{Binding ShowError, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource spnrVsbCnvrt}}" />
+            <controls:CommonInstalaltionControl
+                x:Name="commonActionControl"
+                Margin="0,50,0,0"
+                HeaderText="{StaticResource InstCommonTxt}"
+                Visibility="{Binding InstallCommonFiles, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource spnrVsbCnvrt}}" />
+            <controls:UpdatingVSControl
+                Margin="0,50,0,0"
+                CloseClicked="UpdatingVSControl_CloseClicked"
+                Visibility="{Binding ShowUpdateVS, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource spnrVsbCnvrt}}" />
+        </Grid>
+
+    </Border>
+</Window>

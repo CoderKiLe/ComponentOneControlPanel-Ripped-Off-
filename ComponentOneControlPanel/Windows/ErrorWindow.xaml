@@ -1,0 +1,31 @@
+﻿<Window x:Class="C1.Tools.ComponentOneControlPanel.Windows.ErrorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:C1.Tools.ComponentOneControlPanel.Windows"
+        xmlns:controls="clr-namespace:C1.Tools.ComponentOneControlPanel.UserControls"
+        mc:Ignorable="d"
+        Title="C1ControlPanel" Style="{StaticResource appWindowStyle}" WindowStartupLocation="CenterScreen" MouseDown="Window_MouseDown"
+        d:Height="700" d:Width="1100" Height="650" MinHeight="650" Width="850" MinWidth="850">
+    <Border Style="{StaticResource windowBorder}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="5*"></RowDefinition>
+                <RowDefinition Height="9*"></RowDefinition>
+                <RowDefinition Height="7*"></RowDefinition>
+                <RowDefinition Height="40*"></RowDefinition>
+                <RowDefinition Height="36"></RowDefinition>
+                <RowDefinition Height="13*"></RowDefinition>
+            </Grid.RowDefinitions>
+            <controls:WindowHeader ActionButtonClicked="WindowHeader_ActionButtonClicked"></controls:WindowHeader>
+            <StackPanel Grid.Row="1" Grid.RowSpan="4" VerticalAlignment="Center" HorizontalAlignment="Center" Width="450">
+                <Button Style="{StaticResource errBtnStyle}" Height="119" Width="138"></Button>
+                <TextBlock Style="{StaticResource ErrorHedrTxtStyle}" Text="{Binding ErrorMessage}"></TextBlock>
+                <Button Style="{StaticResource closeWindowBtnStyle}" Content="{StaticResource closeTxt}" Margin="0,20,0,0" Width="92" Height="32"
+                         Click="WindowCloseButton_Click"></Button>
+            </StackPanel>
+            <controls:WindowFooter Grid.Row="5"></controls:WindowFooter>
+        </Grid>
+    </Border>
+</Window>

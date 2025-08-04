@@ -1,0 +1,8 @@
+{
+  "LatestVersion": "2024.1.1.1",
+  "LatestSHA": "8C321AD07C82E1D528DA66E1A88A26D8BE055F95213BB7A7EB2A81A34C883F6E",
+  "LatestUrl": "https://gcpkg.blob.core.windows.net/c1installer/Installers/2024v1/KR/ComponentOneControlPanelKR_20241.1.1.7z",
+  "ControlPanelJsonSha": "f4e78229ee08dbdee1fe2a7f589a6ce901487a3bbc46b9342a9ce9f70019fc1b",
+  "UpdatesJsonSha": "80b6d05005abd26bcc81e400e364497a17d69ab8d20380f5d7d36d8d5494f96f",
+  "ServiceConnectionType": 0
+}

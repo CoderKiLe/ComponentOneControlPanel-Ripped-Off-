@@ -1,0 +1,32 @@
+﻿<UserControl x:Class="C1.Tools.ComponentOneControlPanel.UserControls.UpdatingVSControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:C1.Tools.ComponentOneControlPanel.UserControls"
+              xmlns:controls="clr-namespace:C1.Tools.ComponentOneControlPanel.UserControls"
+             mc:Ignorable="d" 
+             d:DesignHeight="750" d:DesignWidth="1150">
+    <Grid>
+        <Border HorizontalAlignment="Stretch" VerticalAlignment="Stretch" BorderBrush="#cecece"
+        Background="#cccccc" Opacity="0.3" 
+       
+        />
+        <Border Width="611" Height="400" Background="White" BorderThickness="1" CornerRadius="7" BorderBrush="#757575">
+            <StackPanel Orientation="Vertical"  HorizontalAlignment="Center"
+                    Margin="10" >
+                <controls:AnimatedImage x:Name="hourGlassControl" Height="100" Width="100" Margin="0,10,0,0"></controls:AnimatedImage>
+                <TextBlock Style="{StaticResource CntrlDescTxtStyle}" Margin="0,10,0,0" 
+                       FontSize="24" Background="White" Padding="10" 
+                       Text="{StaticResource UpdatingVisualStudioTxt}"
+                       ></TextBlock>
+                <TextBlock Style="{StaticResource CntrlDescTxtStyle}" Margin="0,10,0,0" 
+           FontSize="14" Background="White" Padding="10" Width="600" Height="90"
+           Text="{StaticResource UpdatingVisualStudioCloseTxt}" 
+           ></TextBlock>
+                <Button Style="{StaticResource actionBtnStyle}" Content="{StaticResource closeTxt}" Width="100" Height="45"  Margin="0,10,0,20" Click="CloseButton_Click"></Button>
+            </StackPanel>
+        </Border>
+        
+    </Grid>
+</UserControl>

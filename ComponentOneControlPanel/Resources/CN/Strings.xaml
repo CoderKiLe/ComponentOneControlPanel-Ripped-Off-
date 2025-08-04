@@ -1,0 +1,567 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:system="clr-namespace:System;assembly=mscorlib"
+                    >
+    <system:String x:Key="ProdJsonLink">https://prod-cdn.grapecity.com/c1installer/webinstaller/2022v1/data/c1controlPanel.json</system:String>
+    <system:String x:Key="UpdateJsonLink">https://c1prereleasesite.blob.core.windows.net/c1-prerelease-drops/DataforC1ControlPanel/updatesc1live.json</system:String>
+    <system:String x:Key="ProdJsonTestLink">https://gcteststorage.blob.core.windows.net/c1installer/webinstaller/data/c1controlPanelcn.json</system:String>
+    <system:String x:Key="ToolsUpdtJsonLnk">https://prod-cdn.grapecity.com/c1installer/webinstaller/data/ToolsUpdateCN.json</system:String>
+    <system:String x:Key="UninstallSurveyLink">https://www.grapecity.com/surveys/c1-uninstall</system:String>
+    <system:String x:Key="dnLtPnTxt">下载最新版本的 ComponentOneControlPanel : {0} %</system:String>
+    <system:String x:Key="chkUpdtTxt">检查更新 ...</system:String>
+    <system:String x:Key="chkUpdtLnk">https://cdn.grapecity.com.cn/componentone/webinstaller/2019v1/c1controlPanelcnexe.json</system:String>
+    <system:String x:Key="chkUpdtLnk1">https://cdn.grapecity.com.cn/componentone/webinstaller/2019v1/c1controlPanelcnexe.json</system:String>
+    <system:String x:Key="chkUpdtTestLnk">https://gcteststorage.blob.core.windows.net/c1installer/webinstaller/data/c1controlPanelcnexe.json</system:String>
+    <system:String x:Key="C1RootReg">SOFTWARE\ComponentOne</system:String>
+    <system:String x:Key="WebInstallerReg">ComponentOne\WebInstaller</system:String>
+    <system:String x:Key="vs2015NotInstalledText">需要安装 Visual Studio 2015 以上版本.</system:String>
+    <system:String x:Key="win10SDKNotInstalledText">需要安装 Windows 10 SDK Kit 以上版本.</system:String>
+    <system:String x:Key="win10NotInstalledText">需要安装 Windows 10 以上版本.</system:String>
+    <system:String x:Key="sl5NotInstalledText">需要安装 Silverlight 5.0.</system:String>
+    <system:String x:Key="win8NotInstalledText">需要安装 Windows 8.1 以上版本.</system:String>
+    <system:String x:Key="vsNotInstalledText">需要安装 Visual Studio.</system:String>
+    <system:String x:Key="VsOpenErrorText" xml:space="preserve">该实用程序找到了一些Visual Studio的打开实例。
+请关闭所有正在运行的Visual Studio实例，然后重试.
+</system:String>
+    <system:String x:Key="MsiOpenErrorText" xml:space="preserve">该实用程序找到了一些Windows Installer的打开实例。
+请关闭所有正在运行的Windows Installer实例，然后重试.
+</system:String>
+    <system:String x:Key="c1WinOpenErrorText" xml:space="preserve">该实用程序在资源管理器中找到了一些必需的窗口
+请关闭下面的窗口，然后重试。
+{0}
+</system:String>
+    <system:String x:Key="CommonMsiInstallError" xml:space="preserve">安装常见msi时出错。
+可以在以下位置找到日志文件
+{0}</system:String>
+    <system:String x:Key="latestText" xml:space="preserve"> (最新)</system:String>
+    <system:String x:Key="instCommonText">安装 {0}/{1} 常用文件.</system:String>
+    <system:String x:Key="stillGoAheadText">但您仍然可以继续使用已安装的产品.</system:String>
+    <system:String x:Key="installMsiText">正在安装 {0}/{1} 文件.</system:String>
+    <system:String x:Key="uninstallPrevMsiText">正在移除 {0}/{1} 老版本文件.</system:String>
+    <system:String x:Key="crtRegText">正在创建{0} / {1}注册表.</system:String>
+    <system:String x:Key="publisherText">GrapeCity, Inc.</system:String>
+    <system:String x:Key="URLInfoAboutText">https://www.grapecity.com/en/componentone</system:String>
+    <system:String x:Key="DepFilesText">正在存放{0} / {1}个文件.</system:String>
+    <system:String x:Key="CreatingShortCutText">正在创建 {0}/{1} 快捷方式.</system:String>
+    <system:String x:Key="UnzpFlText">正在解压{0} / {1}个文件.</system:String>
+    <system:String x:Key="ZpErrorText">解压时错误 {0}:-{1}.</system:String>
+    <system:String x:Key="ZpUnavText">Zipper 不可用.</system:String>
+    <system:String x:Key="crtDirText">正在创建 {0}/{1} 文件目录.</system:String>
+    <system:String x:Key="remRegText">正在删除 {0}/{1} 注册表.</system:String>
+    <system:String x:Key="ungacText">正在从 GAC 移除 {0}/{1} .</system:String>
+    <system:String x:Key="revrtBkDirTxt">正在还原 {0}/{1} 文件目录.</system:String>
+    <system:String x:Key="rmshtText">正在移除 {0}/{1} 快捷方式.</system:String>
+    <system:String x:Key="bkDirsText">正在备份 {0}/{1} 文件目录.</system:String>
+    <system:String x:Key="delBkDirsText">正在删除 {0}/{1} 老版本的文件目录.</system:String>
+    <system:String x:Key="LOGTxt">日志</system:String>
+    <system:String x:Key="InstCommonTxt">正在安装常用文件</system:String>
+    <system:String x:Key="UnInstCommonTxt">正在卸载常用文件</system:String>
+    <system:String x:Key="ViewLogTxt">查看日志</system:String>
+    <system:String x:Key="BackTxt">上一步</system:String>
+    <system:String x:Key="InstallFailureTxt">安装失败</system:String>
+    <system:String x:Key="InstallSuccessTxt">安装成功</system:String>
+    <system:String x:Key="UnInstallSuccessTxt">卸载成功</system:String>
+    <system:String x:Key="UnInstallFailureTxt">卸载失败</system:String>
+    <system:String x:Key="InstallSuccessVersionTxt">版本号 : {0}</system:String>
+    <system:String x:Key="DownloadingTxt">正在下载 {0}/{1} 文件.</system:String>
+    <system:String x:Key="StartTxt">开始</system:String>
+    <system:String x:Key="CloseTxt">关闭</system:String>
+    <system:String x:Key="ExtractingMainFilesTxt">提取 {0}/{1} 资源.</system:String>
+    <system:String x:Key="NotCompatTxt">不兼容</system:String>
+    <system:String x:Key="ChnTxt">更改</system:String>
+    <system:String x:Key="RepTxt">修复</system:String>
+    <system:String x:Key="SelectVerTxt">选择版本</system:String>
+    <system:String x:Key="InstallSmplsTxt">安装示例</system:String>
+    <system:String x:Key="UnInstTxt">卸载</system:String>
+    <system:String x:Key="InstTxt">安装</system:String>
+    <system:String x:Key="ChngeRprTxt">更改/修复 版本</system:String>
+    <system:String x:Key="CurrentInstTxt">目前已安装版本 :</system:String>
+    <system:String x:Key="ErrTxt">错误</system:String>
+    <system:String x:Key="VMrTxt">查看更多</system:String>
+    <system:String x:Key="InternetErrTxt">无法连接到 {0}.</system:String>
+    <system:String x:Key="ProxyErrTxt" xml:space="preserve">如果您使用代理服务器运行，请在app.config文件中更改以下内容。
+ProxyUrl=“your_proxy_url”
+ProxyUser=“your_proxy_username”
+ProxyPassWrd=“your_proxy_password”
+</system:String>
+    <system:String x:Key="TestHeaderTxt">Test Header</system:String>
+    <system:String x:Key="TestbodyTxt" xml:space="preserve">It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).</system:String>
+    <system:String x:Key="OKTxt">好</system:String>
+    <system:String x:Key="CopyTxtTxt">复制文本</system:String>
+    <system:String x:Key="Version">2024.1.1.5</system:String>
+    <system:String x:Key="Copyright">© 2024 GrapeCity Software, Inc. 版权所有</system:String>
+    <system:String x:Key="CallString1">400 657 6008</system:String>
+    <system:String x:Key="ContactUs">联系我们</system:String>
+    <system:String x:Key="ContactUsLink">https://www.grapecity.com.cn/developer</system:String>
+    <system:String x:Key="TopProductsTxt">产品</system:String>
+    <system:String x:Key="TopActivitiesTxt">活动</system:String>
+    <system:String x:Key="TopLicenseTxt">许可</system:String>
+    <system:String x:Key="TopSupportTxt">支持</system:String>
+
+    <system:String x:Key="Lvl2EdTxt">安装</system:String>
+    <system:String x:Key="Lvl2LvTxt">更新</system:String>
+    <system:String x:Key="Lvl2AppsTxt">应用</system:String>
+    <system:String x:Key="Lvl2ActTxt">全部活动</system:String>
+    <system:String x:Key="Lvl2ActivateTxt">激活</system:String>
+    <system:String x:Key="Lvl2DActivateTxt">反激活</system:String>
+    <system:String x:Key="Lvl2DRTLTxt">运行时许可</system:String>
+    <system:String x:Key="Lvl2TSTxt">技术支持</system:String>
+    <system:String x:Key="Lvl2FRTxt">论坛</system:String>
+
+    <system:String x:Key="Lvl3EdTxt">所有版本</system:String>
+    <system:String x:Key="Lvl3lvTxt">C1Live</system:String>
+    <system:String x:Key="Lvl3apsTxt">所有应用</system:String>
+    <system:String x:Key="Lvl3actTxt">全部激活</system:String>
+    <system:String x:Key="Lvl3alTxt">激活许可证</system:String>
+    <system:String x:Key="Lvl3DalTxt">反激活许可证</system:String>
+    <system:String x:Key="Lvl3RTLTxt">创建运行时许可证</system:String>
+    <system:String x:Key="Lvl3TSTxt">技术支持</system:String>
+    <system:String x:Key="Lvl3FRTxt">论坛</system:String>
+
+    <system:String x:Key="INTERNETSETTINGSREG">SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings</system:String>
+
+    <system:String x:Key="JsonReadErrorTxt" xml:space="preserve">阅读产品列表时出现问题。
+请检查下面.
+{0}</system:String>
+    <system:String x:Key="JsonNullTxt">指定的json不可用.</system:String>
+    <system:String x:Key="RegProxyNoneTxt">无法从注册表中读取代理设置.</system:String>
+    <system:String x:Key="CredProxyNoneTxt">无法自动读取代理设置.</system:String>
+    <system:String x:Key="MutexErrorText" xml:space="preserve">该应用程序的另一个实例已在运行。只允许此应用程序的一个实例.</system:String>
+    <system:String x:Key="ErrorDownloadingTxt" xml:space="preserve">下载文件错误
+{0}</system:String>
+
+    <system:String x:Key="LiveProductsTxt">产品</system:String>
+    <system:String x:Key="LiveInstVerTxt">已安装的版本</system:String>
+    <system:String x:Key="LiveValThTxt">有效通过</system:String>
+    <system:String x:Key="LiveAvUTxt">可用更新</system:String>
+    <system:String x:Key="LiveAvLUTxt">可用许可证更新</system:String>
+    <system:String x:Key="livenIStr">未安装</system:String>
+    <system:String x:Key="liveUpdtStr">更新</system:String>
+    <system:String x:Key="liveUpdtStr1">更新</system:String>
+    <system:String x:Key="liveUpdtLatestStr">更新到最新版本</system:String>
+    <system:String x:Key="liveUpdtLatestLicnStr">更新到最新的许可版本</system:String>
+    <system:String x:Key="liveViewReadmeStr">查看 Readme</system:String>
+    <system:String x:Key="liveViewchLogStr">查看更改日志</system:String>
+    <system:String x:Key="liveDownALogStr">下载产品档案</system:String>
+    <system:String x:Key="liveReadmeHeaderStr">Readme</system:String>
+    <system:String x:Key="livechngLgHeaderStr">更改日志</system:String>
+    <system:String x:Key="livecnclStr">取消</system:String>
+    <system:String x:Key="liveInstSuccessStr">成功更新。点击查看日志</system:String>
+    <system:String x:Key="livefilenotExistStr" xml:space="preserve">文件不存在:
+{0}</system:String>
+    <system:String x:Key="liveReplaceDirStr">正在替换 {0}/{1} 文件目录</system:String>
+    <system:String x:Key="whatsthisStr">这是什么？</system:String>
+    <system:String x:Key="dnloadStr">下载</system:String>
+    <system:String x:Key="openStr">打开</system:String>
+    <system:String x:Key="dnldAppStr">正在下载 {0}:{1}%</system:String>
+    <system:String x:Key="appError" xml:space="preserve">安装此应用程序时出错了。
+请单击下面的“查看日志”按钮查看详细信息.</system:String>
+    <system:String x:Key="ZpError1Text" xml:space="preserve">正在解压 {0}:-
+{1}错误.</system:String>
+    <system:String x:Key="noActStr">到目前为止没有进行活动.</system:String>
+    <system:String x:Key="actInstlStr">您已安装</system:String>
+    <system:String x:Key="actuninstlStr">您已卸载</system:String>
+    <system:String x:Key="uprdStr">{0} ({1}).</system:String>
+    <system:String x:Key="actUpdatedStr">您已更新</system:String>
+    <system:String x:Key="nameStr">姓名</system:String>
+    <system:String x:Key="companyStr">公司</system:String>
+    <system:String x:Key="keyStr">序列号</system:String>
+    <system:String x:Key="keyEnterStr">输入序列号</system:String>
+    <system:String x:Key="keyEnter1Str">单击向下箭头进入或选择</system:String>
+    <system:String x:Key="activateStr">激活</system:String>
+    <system:String x:Key="vInstallledKeysStr">查看已安装的Key</system:String>
+    <system:String x:Key="iKeysStr">已安装的序列号</system:String>
+    <system:String x:Key="cnntEmptyStr">不能为空</system:String>
+    <system:String x:Key="keyAlreadyStr">密钥已安装</system:String>
+    <system:String x:Key="srlHeaderStr">序列号</system:String>
+    <system:String x:Key="srlLTHeaderStr">许可类型</system:String>
+    <system:String x:Key="srlVTHeaderStr">有效期至</system:String>
+    <system:String x:Key="srlSuccInstllStr">已成功安装序列号.</system:String>
+    <system:String x:Key="srlErrorInstllStr" xml:space="preserve">安装密钥时出错了.
+{0}</system:String>
+    <system:String x:Key="dactivateStr">反激活</system:String>
+    <system:String x:Key="actLicensedStr">您激活了许可证</system:String>
+    <system:String x:Key="actUnLicensedStr">您反激活了许可证</system:String>
+    <system:String x:Key="srlSuccUnInstllStr">已成功卸载密钥.</system:String>
+    <system:String x:Key="srlErrorUnInstllStr" xml:space="preserve">卸载密钥时出错了.
+{0}</system:String>
+    <system:String x:Key="forumsStr">论坛</system:String>
+    <system:String x:Key="forumsHeaderTxt">所有当前版本的ComponentOne.Net UI控件产品系列的论坛</system:String>
+    <system:String x:Key="needXtrSupportStr">需要其他的支持?</system:String>
+    <system:String x:Key="needXtraSupportDescTxt">升级您的支持计划并通过我们的客户互动团队获得个人无限制的电话支持.</system:String>
+    <system:String x:Key="learnMoreStr">了解更多</system:String>
+    <system:String x:Key="learnxtrasupportlinkStr">https://www.grapecity.com.cn/support</system:String>
+    <system:String x:Key="noSrlKeyStr">本机中未安装序列号.</system:String>
+    <system:String x:Key="loginStr">登录</system:String>
+    <system:String x:Key="registerStr">注册</system:String>
+    <system:String x:Key="emlStr">邮箱</system:String>
+    <system:String x:Key="pswrdStr">密码</system:String>
+    <system:String x:Key="fstNmStr">姓</system:String>
+    <system:String x:Key="lNmStr">名</system:String>
+    <system:String x:Key="phStr">手机号码</system:String>
+    <system:String x:Key="crtAccStr">创建账号</system:String>
+    <system:String x:Key="opnTckStr">打开</system:String>
+    <system:String x:Key="cnSalesStr">联系销售</system:String>
+    <system:String x:Key="salesAdd1Str" xml:space="preserve">西安市高新区高新六路34号</system:String>
+    <system:String x:Key="telSalesStr">Tel  : 400-657-6008</system:String>
+    <system:String x:Key="faxSalesStr">Fax : 029-8833-1989</system:String>
+    <system:String x:Key="eml1Str">邮箱:</system:String>
+    <system:String x:Key="emlsales">info.xa@grapecity.com</system:String>
+    <system:String x:Key="forWTxt">对于官网支持和反馈</system:String>
+    <system:String x:Key="emlWeb">support.xa@grapecity.com</system:String>
+    <system:String x:Key="S1Link">https://gcdn.grapecity.com.cn/forum.php</system:String>
+    <system:String x:Key="invalidEmlTxt">邮箱地址无效.</system:String>
+    <system:String x:Key="passWrdErrTxt">密码必须至少6个字符.</system:String>
+    <system:String x:Key="keyEnterOrSelectStr">输入序列号或从下拉菜单中选择.</system:String>
+    <system:String x:Key="annonStr">继续作为匿名用户</system:String>
+    <system:String x:Key="errUpdateStr">检查更新时出错</system:String>
+    <system:String x:Key="ProceedTxt">继续</system:String>
+    <system:String x:Key="ExitTxt">退出</system:String>
+    <system:String x:Key="livntLStr">没有许可</system:String>
+    <system:String x:Key="uInfoStr">登录为:</system:String>
+    <system:String x:Key="uSerStr">用户:</system:String>
+    <system:String x:Key="uSerEmlStr">邮箱:</system:String>
+    <system:String x:Key="uSerCmpStr">公司:</system:String>
+    <system:String x:Key="uLogOutStr">退出</system:String>
+    <system:String x:Key="UpdateReadErrorTxt" xml:space="preserve">检查更新时出错了。
+请检查下面。
+{0}
+如果您在代理服务器后面运行，请更改以下内容
+在app.config文件中。
+ProxyUri=“your_proxy_url”
+PROXYUSER=“your_proxy_username”
+对proxyPassword=“your_proxy_password”
+您想继续使用这个版本吗？</system:String>
+    <system:String x:Key="allInstallTxt">安装/卸载全部</system:String>
+    <system:String x:Key="allInstallTxt1">安装</system:String>
+    <system:String x:Key="allInstallTxt2">卸载</system:String>
+    <system:String x:Key="openinBrowserStr">打开浏览器</system:String>
+    <system:String x:Key="readDataServerStr">从服务器: {0} %获取数据</system:String>
+    <system:String x:Key="readC1LiveDataStr">获取C1Live的数据：{0}％</system:String>
+    <system:String x:Key="internetProxyStr">未能连接到互联网（可能是因为您的代理服务器或者防火墙造成的。要继续安装，需要先确认您的网络连接设置。请向代理服务器提供或是验证身份验证的详细信息，然后点击“”下一步“</system:String>
+
+    <system:String x:Key="proxyUrlStr">Proxy Url*</system:String>
+    <system:String x:Key="proxyUsrStr">Proxy UserName *</system:String>
+    <system:String x:Key="proxyPswrdStr">Proxy PassWord *</system:String>
+    <system:String x:Key="invUrlStr">无效的URL</system:String>
+    <system:String x:Key="invPrxyStr">无法使用指定的设置连接到Internet。 请修改并重试。 请看下面的详细信息。</system:String>
+    <system:String x:Key="ChangeInstallDirTxt">安装目录 :</system:String>
+    <system:String x:Key="ChangeTxt">更新</system:String>
+    <system:String x:Key="DirNotExitTxt">目录不存在.</system:String>
+    <system:String x:Key="ChangeSampleDirTxt">示例目录 :</system:String>
+    <system:String x:Key="JoincustExprnce">加入葡萄城客户体验计划（推荐）</system:String>
+    <system:String x:Key="WhatsThis">这是什么？</system:String>
+    <system:String x:Key="LoggerDetailsLink">https://www.grapecity.com/en/legal/product-usage</system:String>
+    <system:String x:Key="DirNotEmptyTxt">目录不能为空。</system:String>
+    <system:String x:Key="DirDriveTxt">路径不能是一个驱动器。</system:String>
+    <system:String x:Key="SendDetails">发送操作系统和安装Visual Studio的信息</system:String>
+    <system:String x:Key="EulaHeader">最终用户许可协议</system:String>
+    <system:String x:Key="EULAString" xml:space="preserve">重要信息 - 请认真阅读：最终用户许可协议包含了关于您使用的软件（定义见下文）的条款及使用情况，并规定了材料的限制及您的权利，您需要仔细阅读本协 
+议并把它作为有价值的文件。
+
+一、本协议。
+1.软件受本协议覆盖，本协议包含在您使用的葡萄城公司（下称“GC”）软件产品或随函附于（单独或套包“软件”），“软件”包括GC规定的以下范围：1）任何修改，更新以及相应的升级; 2）任何数据，包括图像或可执行文件，数据库，数据引擎，计算机软件，或定制的类似产品和分布式计算机软件产品; 3）任何形式使用或与软件同结合的使用; 4）任何相关的媒体文件（包括物理，电子和网络）和打印材料（以下简称“文件”）。当您使用WinForms版ComponentOne Ribbon时，注意到该授权未得到Microsoft Office 2007用户界面的授权，要获得许可证而使用的Microsoft Office 2007的用户界面，请访问http://msdn.microsoft.com/en-us/office/aa973809.aspx。
+
+2，本协议是您与GC之间的法律协议，如果您作为一个公司的代理人或其他法人，如官员或你的雇主的其他员工，这里的“你”和“你们”表示的是实体或其他法人的行
+为。然而,即使您作为另一名代理人，你仍可能因违反联邦和州法律，如侵犯版权您将承担个人责任。
+
+签署本协议就意味着您接受本协议的条款，此时本协议就是GC与您的合法文件，一旦您安装，复制或以其他方式使用本软件，即您同意遵循所有条款和本协议的条件的约束。如果您不同意本协议的全部条款与约束条件，您将不得安装或使用该软件。如果你不同意本协议的任意条款，但安装已经开始或已经完成，无论是什么原因，此时你应取消安装或卸载本软件，此外，您还需要及时将软件以退货的方式退还给企业，退货政策可能会因经销商不同而有所差异，因此，你必须遵循您购买点的供应商的退货政策。如果您购买的软件的经营地点不接受全额退款，自购买之日起三十（30）天之内，您可以直接将软件退回至GC并获得退款，该流程需要在授权后三十（30）天内完成，如果您需要直接将产品退回GC，你必须首先联系GC并获取退货授权码，你必须提交购买产品的所有内容，包括购买时的证明，邮寄时邮资需要您预付，并且邮寄时间需要在购买凭证日期起三十（30）日内。退回至GC业务只适用于未开启产品包装的原购买者。
+
+
+二、开发与发布授权。
+
+以下将详细的对开发与发布授权进行说明，本协议中包含两个授权：1）使用本开发其他软件产品的授权（“开发授权”），2）使用和/或发布开发软件的授权（“发布授权”），这些授权（包括下述的源代码授权，单个或合称“授权”）在下面进行了详细的说明与定义。
+1.定义。下列定义代表了本协议中具有的含义：
+“网络服务器”指具有一个或多个计算机中央处理单元（CPU）的计算机，用以服务物理或逻辑连接的其它计算机，还包括连接到内部网，内联网或因特网的其他计算机
+。
+
+“Web服务器”是网络服务器的一种，它可以供内联网或因特网的具体连接的计算机服务。
+
+“开发的软件”指通过使用本软件开发的计算机软件产品。
+
+“Web开发服务器软件”是指至少驻留在一台Web服务器上的那些开发软件产品，并可以通过Web服务器的中央处理器（CPU）开发（指运行的计算机软件指令集）的软件产
+品。
+
+“再发布文件”是指软件文件或GC提供的其它部分软件，它是那些您开发软件中发布的文档。
+
+“开发者”是指遵循本协议条款与条件约束以使用本软件的人或其它自动化设备。
+
+“开发者单机授权”是指必须通过购买一个单独的最用用户授权，使每一个开发人员获取使用或以其他方式访问编程接口或软件的权限。
+
+“站点”是指对应于一个单独的物理邮件地址的单独的物理位置，开发人员可以在这里授权使用本软件。
+
+“站点授权”是指在本协议条款下，在给定的网站中为所有开发人员授权使用本软件。
+
+“源代码”，是指计算机软件代码或程序的可读格式，如用高级计算机语言编写的一个打印列表程序。“源代码”包括且不限于文档及本软件开发支持材料，如流程图，伪码和程序注释。
+
+2.您的开发授权。此授权是有限的，免版税且非排他使用本软件来设计、开发和测试软件和测试开发的软件，您需要完全遵守所有条款及本协议的条件约束。
+本软件是授权给你一个单机开机的依据。
+
+开发者单机授权表示您可以在设计、测试和创建开发软件中执行安装程序，并为一名开发人员提供在一台或多台计算机使用，每一台设备都有一个单独的输入设备集，只
+要1）计算机是仅由一个开发者在任何给定时间中使用，但不能同时使用，2）用户主要是被授权的那些用户，反之，如果开发者人数超过一人，您将无法在网络服务器中安装或使用软件，您可能无法使软件联网或者无法使用它的部分控件，想要多名开发者同时使用您还需要为每一位开发者购买额外的授权，以添加在单机环境或网络环境中额外的开发人数。
+
+本协议下的授权会在您首次安装本软件后在指定的天数中限制，这视具体情况而定，在使用本软件过程中软件安装序列或出现的对话框中的时间和方法描述，除非您提供的授权许可或激活您的授权版本，您可能需要通过使用互联网，电子邮件或电话来激活软件，您也可申请电话费。如果您修改了计算机硬件或者您需要将将它安装到不同的计算机上时，您需要重新激活软件，在某些情况下允许的激活次数是有限的，你将需要联系GC进行重置激活次数，产品激活是基于计算机和GC之间的信息交换，这类信息不包括个人身份信息，也不能用来识别您或您在计算机中存储的任何个人信息。您承认并理解，在软件中拥有相关的技术措施用以阻止非授权或非法使用本软件，您同意GC采取这些措施，您同意遵循关于技术措施的需求，有关科技措施。您承认并同意该软件将停止运行，除非您激活软件序列号。
+
+您同意GC审核您使用时本软件是否符合这些条款，并合理通知。在审计不完全符合本协议的条款等的情况下，你需要补偿GC审核的所有合理费用，此外您可能还会招致违反条款的其他法律责任。
+
+在所有情况下，(a) 您可以不使用 GC 的名称、 徽标或商标市场你开发的软件，而不需要GC的书面同意;(b)您必须包括GC的版权声明到您的开发软件的文档和/或在您开发软件中"About框"中，开发软件的版权声明("Portions Copyright ? GrapeCity, Inc. 1987-2018. All Rights Reserved");(c) 你同意保障，保护并使GC、其供应商和经销商免于承担责任和任何索赔或诉讼，包括可能因使用或开发的软件发布产生的律师费(d)你可以使用本软件创造您的开发软件，它是不同于本软件。
+
+3.您的发布授权。
+
+授权发布开发软件。在符合本协议的条款和条件情况下，您被授权使用和发布免税的开发软件，前提是您所开发的软件包含了本软件，如机器语言开发的软件编译格式（如“.exe”或“.dll”等）。您可以不发布，捆绑，包装或子类本软件作为开发软件，挡在“设计时”开发环境使用时，会暴露本软件的编程接口，您可以在免版税的基础上发布与开发软件的可再发行文件，您不能添加或将软件序列码转移到开发软件已经安装的位置，开发软件的用户可能不会使用软件或可在发行文件，直接或间接地用于开发。尤其是如果您使用本软件创建的控件作为组成控件，您将不允许使用本软件将您创建的控件发布用于开发为目的的用户使用。
+
+4.特定产品的限制。尽管可能会与本协议的某些内容相反，如果你购买的授权包括以下任一产品，那么下面的其他限制将适用：
+a. ComponentOne Reports for.NET设计版。 ComponentOne Reports for.NET设计版至少包括：1）一个动态链接库文件（c1.win.c1reportdesigner.dll）称为C1ReportDesigner分量，2）一个可执行文件（ReportDesigner.exe）称为C1ReportDesigner应用，3）在C1ReportDesigner应用程序的源代码（下称“报表计源代码”）。该C1ReportDesigner组件受载于本协议的一般条款和限制。该C1ReportDesigner应用是用于设计和准备报告的可执行文件;该C1ReportDesigner应用程序可以是分布式的，免收专利费的，且在所开发的软件一起使用。GC在此还允许用户使用和修改报表设计源代码来创建是基于授权的报表设计器源代码的衍生作品的权利。您可以发布这样的衍生作品，仅以目标代码格式，和/或
+软件开发的一部分相结合。您还没有授权，公开或以其他方式提供给任何第三方的授权报表设计源代码，修改版本或衍生产品的组成部分源代码格式的权利。
+
+
+GC必须保留所有权，产权和权益，及授权报表设计源代码，和所有的GC更新，修改或升级。此处的内容不意味着GC将所有权或产权及报表设计器源码授权给您。
+
+报表设计源码授权给您，GC不会并未来也不会对报表设计源码授权提供任何技术支持。
+
+b.VSVIEW 报表版（ActiveX）。 VSVIEW 报表版包含至少一个可执行件“VSRptX.exe”（其中X表示版本号，如ie7,8等）作为“设计器”,“VSRptX.exe”文件或任何升级或未来的设计器版本，都须遵循本协议的限制，并不能使用您开发的软件发布，或以任何其他方式发布。
+
+c.Studio产品。您不得将授权的Studio产品的控件部分分享给其他的开发人员，也不允许您供其他开发人员使用或者安装这些控件。
+
+d.Spread COM。Spread COM包括以下软件控件，您可以在授权中创建开发软件或开发Web服务器软件，并且都须遵守本协议的一般条款和限制：(i) FPSPR80.OCX, (ii) FPSPRU80.OCX, (iii) SPR32D80.DLL, (iv) SPR32DU80.DLL, (v) SPR64D80.DLL, (vi) SPR64DU80.DLL, (vii) SPRIA64D80.DLL, (viii) SPRIA64DU80.DLL, (ix) FARPOINT.SPREAD8DLL32.EXCEL2007.DLL,(x)FARPOINT.SPREAD8UDLL32.EXCEL2007.DLL, (xi)FARPOINT.SPREAD8DLL64.EXCEL2007.DLL, (xii) FAR-POINT.SPREAD8UDLL64.EXCEL2007.DLL, (xiii) FARPOINT.SPREAD8DLLIA64.EXCEL2007.DLL, (xiv) FAR-POINT.SPREAD8UDLLIA64.EXCEL2007.DLL, (xv) FPIMAGE.DLL. 
+
+e.SpreadNet。 SpreadNet包括以下软件控件，您可以在授权中创建Devel-oped软件或者发开web服务器软件，并且都须遵守本协议的一般条款和限制FarPoint.Web.Spread.FpSpread, (ii) FarPoint.Web.Spread.FpTemplateReplacement, (iii) Far-Point.Web.Spread.SpreadDataSource, (iv) FarPoint.Win.Spread.FpSpread, (v) FarPoint.Win.Spread.FormulaTextBox。该产品的授权作为您的站点授权，在这种情况下，站点开发者应该被授权并重新发布免版税版，即在产品文档中标题为Spread可再发行文件中列出的组件的运行时版本。
+
+f.SpreadNet专业版。 SpreadNet专业版包含在前款所列软件组件以及下列软件组件，并且都须遵守本协议的一般条款和限制：(i) FarPoint.Mvc.Spread.FpSpread, (ii) FarPoint.Web.Chart.FpChart, (iii) FarPoint.Win.Chart.FpChart, (iv) FarPoint.Win.Spread.Design.FpSpreadDesigner, (v) FarPoint.Win.Spread.FormulaProvider, (vi) GrapeCi-ty.Win.MultiRow.GcMultiRow. 该产品的授权作为您的站点授权，在这种情况下，站点开发者应该被授权并重新发布免版税版，即在产品文档中标题为Spread可再发行文件中列出的组件的运行时版本。
+
+g.Spread WPF-Silverlight版。Spread WPF-Silverlight版包含在以下软件控件，您可以在授权中创建开发软件或开发的Web服务器软件，并且都须遵守本协议的一般条款和限制： (i) GrapeCity.WPF.CalcEngine.dll, (ii) GrapeCity.WPF.Excel.dll, (iii) GrapeCity.WPF.PDF.dll, (iv) GrapeCity.WPF.SpreadSheet.Data.dll, (v) GrapeCity.WPF.SpreadSheet.UI.dll,(vi) GrapeCity.Silverlight.CalcEngine.dll, (vii) GrapeCity.Silverlight.Excel.dll, (viii) GrapeCity.Silverlight.PDF.dll, (ix) GrapeCity.Silverlight.SpreadSheet.Data.dll, (x) GrapeCity.Silverlight.SpreadSheet.UI.dll。Spread WPF-Silverlight版包含称为“设计器”的文件，它可以使用Fluent Ribbon 控件套件遵循Microsoft Public Licence（MS-PL）的条款（http://fluent.codeplex.com/licence）。Spread WPF-Silverlight版可以授权您站点授权，在这种情况下，站点开发者应该被授权并重新发布免版税版，即在产品文档中标题为Spread可再发行文件中列出的组件的运行时版本。
+
+h.ActiveReports。该产品的站点开发者应该被授权并重新发布免版税版，即在产品文档中标题为ActiveReports可再发行文件中列出的组件的运行时版本。
+
+i.ActiveReports专业版。该产品的站点开发者应该被授权并重新发布免版税版，即在产品文档中标题为ActiveReports可再发行文件中列出的组件的运行时版本。
+
+5.更新/升级;Studio订阅。在遵循本条款和本协议的情况下，授权是永久的。本软件更新和升级可以通过GC提供不定期的服务，并且由GC所提供的更新与升级都是基于本条款与条件约束的，并且该更新和升级是免费或收取适当费用的，并通过访问和发布方式，其所有决策由GC自行决定。
+
+GC授权可以是产品套包中单独授权的产品的捆绑，我们称为GC“Studio”系列产品（“Studio产品”），被捆绑在Studio中的单独授权产品由GC单方面进行不定时更新，若本软件被识别为GC的“Studio”产品，那么本软件就是Studio中的一个产品，本软件和Studio产品会不定期的修改（例如，会在Studio产品中更新修复及升级，捆绑的包中产品的组合有时也会发生变化）。为了获取本软件或Studio产品的更新，此时您必须验证本软件的授权或者验证Studio订阅，通过授权，自原始购买者购买日期起一年内的订阅都提供支持，期满之后，您需要续订您的授权才能继续更新本软件和/或Studio产品的最新版本。
+
+6.序列号。有了您的授权，您会发出一个唯一的序列号（下称“序列号”），用于软件的激活。该序列号是须遵守本协议的限制，并不得公开或发布或者与您发布的软件以任何其他方式。序列号的公开或发布是违反本协议的，其结果是您所有获得的权利将立即终止和撤销。
+
+7.评估产品。如果您使用的是“试用版”，“测试版”或“预览版”，那么以下授权将受到限制：a）您使用该软件为期限为三十（30）日内，其安装（“评估期”）之日起计算;b）评估期结束后，您应按要求i)从计算机中删除该软件包含安装，或者您可能ii)获得GC或任何其经销商的软件的授权;c）用评估版开发的开发软件不得发布或用于任何商业目的。
+
+三、源代码授权。
+
+如本文中的详细规定，如果您想单独的获得的软件的源代码，本协议授予您使用该软件的源代码（以下简称“源代码”）以教育为目的，并作为软件的补充文件（ “源代码许可协议”）。为免生疑问，源代码是不经常附带软件及其许可证必须单独购买。
+1.你的源代码授权协议。
+
+授权使用的软件的源代码以补充所提供的软件和教育的文件。您承认并同意，源代码是GC的保密财产，它包含GC有价值的和专有的商业秘密。您同意进行任何及所有商业上合理的努力，保证了源代码的保密性;而这种源代码只会透露给那些在组织内有一个清晰明确的必要知道，那这样的人将受保密条款是毫不逊色的范围比那些适用于你自己的机密资料的约束。通过公开的源代码，在组织内的个人，可以通过任何这样的员工，管理人员，代表，承包商或其他第三方承担所有用途，或源代码的误用任何及所有民事，经济和/或刑事责任。
+
+您只能查看，并使用源代码受以下条款和条件：
+
+ 源代码提供给您开发软件的补充文档和您教育为唯一目的，从而使您能够了解软件在源代码级的操作。您没有并且不授予使用源代码来创建任何衍生作品或修改软件的权利，或者它的源代码以任何方式。
+
+ 在任何情况下的源代码或其任何​​部分分发，公布或以其他方式提供给任何第三方组织之外。
+
+GC将保留一切权利，所有权和授权源代码的利益，所有的GC更新，修改或增强版。此处的任何内容不得被视为在和许可源代码从GC转让任何所有权或所有权的权利给你。
+
+源代码授权给您原样。GC概不提供任何技术支持或任何自动更新或升级你的源代码许可。
+
+四、知识产权。
+1.版权。您同意所有权利，所有权和利益的软件（包括但不限于任何图像，照片，动画，视频，音频，音乐，文本，并纳入软件“小程序”），以及任何该软件的副本内，和任何版权和其他知识产权或与之相关的是由GC独家拥有，但在某种程度上限制了GC可能是某些并入软件第三方技术的合法许可证持有者。该软件受版权法和国际条约规定的保护。本软件是授权给你而不卖给你。 GC保留所有未另行明确，特别在本协议授予您。
+
+2.备份。您可以制作该软件的副本仅用于备份或存档。尽管有上述规定，您不得复制打印的文档。
+
+3.一般限制。您不得进行逆向工程，反编译或反汇编软件或任何其成分，但并仅在适用法律明确允许，尽管这种限制此类活动的程度。
+
+4.软件转移。您不得出租或租赁软件，您可以永久转让您的所有权利根据协议，前提是您不保留副本，您转让了所有的软件（包括所有组件部分，媒体和印刷材料，任何更新，升级），并且接收人同意本协议的条款的约束。如果该软件的更新或升级，任何转让必须包括该软件的所有先前版本。
+
+5.终止。由于妨碍它可能拥有的其他权利，GC可能会因未能遵守本文所载条款及条件终止本协议和许可证。在这种情况下，您必须销毁软件的所有副本及其所有组成部分。
+
+6.出口限制。您承认该软件是美国产的。您承认软件的许可和分发受出口管制法律和美利坚合众国法规及其任何修正条款，限制出口和软件的转口，技术数据和直接产品的技术数据包括服务和开发的软件。您同意不出口或再出口软件或任何开发的软件，或任何信息，文件和/或与之有关的印刷材料，直接或间接地，未获得许可的话，从美利坚合众国为需要工业和安全（“BIS”），或其他适当的政府机构商务部的局处，对任何国家，最终用户或任何最终用途是由美国出口法律法规，任何修改限制的方法，该包括但不限于：受限制的国家，限制的最终用户，以及受限制的最终用途。
+
+这些限制不定时更改。您声明和保证，无论是BIS或任何其他美国联邦机构都没有暂停，撤销或拒绝您的出口特权。 GC承认其应尽合理努力向您提供有关软件和它的业务，使您能够完全符合本节规定的所有合理必要的信息。如果您有任何关于在美国出口条例美国的义务有任何疑问，请联系的工业安全局的，美国商务部，出口商咨询部门，华盛顿特区。 U.S.A。（202）482-4811，http://www.bis.doc.gov。
+
+7.美国政府限制权利。本软件和文档提供有限权利。你会遵守政府的任何要求以获得此类限制权利的保护，包括但不限于，安置在软件的任何限制性的说明，并与该软件的分发有关的任何许可协议。制造商为葡萄城公司LLC，201南高地大道，3楼，匹兹堡，宾夕法尼亚州15206 USA。对于1995年12月1日，和国防部1995年9月29日或以后的部门或之后发行的政府游说，提供在本文所提供的应是包含在本协议软件和文档的唯一权利。在任何情况下，GC有义务遵守有关提交或免予提交成本或定价数据或成本会计要求的请求的任何政府的要求。对于那些需要遵守GC与政府有关的成本和要求定价数据或成本会计要求的软件的任何分配，则必须获得适当的放弃或免除这些要求GC从之前的适当的政府机关的利益分布和/或软件，以政府的许可。
+
+
+五，担保和补救措施。
+1.有限保修。 GC保证原来的介质，即使有，也无缺陷从交付软件之日起九十（90）天，由于它的文档中描述的软件将履行。 GC还保证：（i）其拥有的全部权力订立本协议，并授予此阐述的许可权; （ii）其尚未批准，也不会授予该软件给任何第三方格兰特与本协议中授予您的权利不一致的任何权利;及（iii）该软件不会，也不会侵犯任何第三方持有的任何商业秘密，版权，商标或其他专有权利和不侵犯任何第三方持有的专利。除另有规定外上句，并在适用法律允许的最大范围内，GC明确否认任何保证软件，文档和其他任何提供的GC兹和GC提供相同的IN“按现状”无担保任何形式的明示或暗示，包括但不限于适销性或适用于某一特定用途的默示保证。全部的风险，所产生的使用软件和文档相关的或性能保持与你。本有限保修赋予您特定的法律权利。您可能享有所在州内其他人。
+
+GC特此表示该软件许可兹仅用于运行并工作在按照它的文档，在Microsoft Visual Studio开发环境，这是开发环境为其GC提供了技术保障。尽管如此，而软件可能会运行及营始终与它的文档中的其他容器或开发环境中，无论是作为一个独立的软件库或作为控件或应用程序的嵌套组成，GC明确表示没有这样的陈述。开发环境，应用和/或容器除外除Microsoft Visual Studio是为非标容器为其不同的许可条款下被认为。此类许可条款不包含在本EULA，并且可以获得通过联系GC直。
+
+本有限担保无效，零中频故障所基本上如上所述在其文档中的软件的，是由于一个意外，还是软件的滥用或MISAPPLCATION。
+
+2.限制补救措施。 GC提供任何补救措施或明示或暗示的任何样本应用程序代码，可再发行文件，试用版和没有为软件转售版本。任何示例应用程序代码，试用版和非转售版软件按“原样”提供。
+
+GC的全部责任，并根据本协议的独家补救办法是，在GC的唯一选项，无论是（a）收益支付的软件的价格; （b）修通了GC的自由裁量权在网上或以其他方式分发更新软件;（c）与软件基本上执行的软件文档中的替代软件，提供作为回报的软件为不接受本协议的规定在第I.2您返回该软件以同样的方式。任何媒体任何修理或更换软件的保证期为原保修期或三十（30）日内的剩余部分，​​以较长时间为准。这些救济不是美利坚合众国可用外。在适用法律，在任何情况下GC上的最大范围内承担任何损失（包括但不限于损失FOR业务利润，业务中断，商业信息或任何其他经济损失方面的损失）所产生的使用或无法使用本软件，即使GC已被告知发生此类损害的可能性。由于某些州/司法管辖区不允许排除或限制责任在某些情况下，偶然或意外损失，上述限制可能并不适用于您。</system:String>
+    <system:String x:Key="AcceptLicenseSting">接受授权许可</system:String>
+    <system:String x:Key="AcceptSettingsStr">接受设置</system:String>
+    <system:String x:Key="TopSETxt">SAMPLES EXPLORER</system:String>
+    <system:String x:Key="AllCheckedCntTxt">( {0}选择安装版本 )</system:String>
+    <system:String x:Key="ModifyTxt">修改</system:String>
+    <system:String x:Key="UninstallTxt">卸载</system:String>
+    <system:String x:Key="UninstallAllMainTxt">卸载{0} / {1}版本（{2}）</system:String>
+    <system:String x:Key="UninstallAllSuccessTxt">成功卸载所有版本。</system:String>
+    <system:String x:Key="UninstallAllErrorTxt">卸载时程序遇到了一些错误。</system:String>
+    <system:String x:Key="ErrCmnDirTxt">删除文件错误 {0}</system:String>
+    <system:String x:Key="ErrCmnNugetTxt">删除nuget项时出错</system:String>
+    <system:String x:Key="ErrCmnRegTxt">删除注册表项时出错</system:String>
+    <system:String x:Key="ErrRemCmnFls">删除常见文件时出错。</system:String>
+    <system:String x:Key="NuGetFeedName" xml:space="preserve">GrapeCity</system:String>
+    <system:String x:Key="ErrCntrlRegTxt">删除控制面板注册表项时出错</system:String>
+    <system:String x:Key="UninstallingAllTxt">卸载{0} / {1}</system:String>
+    <system:String x:Key="NuGetFeedUrl" xml:space="preserve">http://nuget.grapecity.com/nuget</system:String>
+    <system:String x:Key="EvalLicenseString" xml:space="preserve">/gcdetect</system:String>
+    <system:String x:Key="ErrMVDirTxt">备份目录{0}时出错</system:String>
+    <system:String x:Key="ClosingAppTxt">关闭应用程序....</system:String>
+    <system:String x:Key="NoDetailsFndTxt">未找到详细信息。</system:String>
+    <system:String x:Key="liveExtractVsixStr">提取{0} / {1} vsix文件</system:String>
+    <system:String x:Key="liveUpdateTemplatesStr">更新{0} / {1}模板</system:String>
+    <system:String x:Key="liveBackTemplatesStr">备份{0} / {1}模板</system:String>
+    <system:String x:Key="ConfirmPasswordUI">确认密码</system:String>
+    <system:String x:Key="PswrdConfmPswrd">密码和确认密码必须匹配</system:String>
+    <system:String x:Key="MainWindowName">ComponentOne安装管理器</system:String>
+
+
+    <system:String x:Key="FrameWorkTxt">框架 :</system:String>
+    <system:String x:Key="VersionSelNewTxt">版本:</system:String>
+    <system:String x:Key="FrmNotInstalledTxt">未安装FrameWork.</system:String>
+    <system:String x:Key="RprTxt">修复版本</system:String>
+    <system:String x:Key="ChnVerTxt">更改版本</system:String>
+    <system:String x:Key="FrmeWorkErrorTxt">请选择一个或多个框架。</system:String>
+    <system:String x:Key="InternetErrorTxt">安装程序无法访问Component One Studio下载服务器。这可能是由于网络上的防火墙设置或其他安全措施引起的。</system:String>
+    <system:String x:Key="WhiteListTxt">将以下地址列入白名单以使其正常工作。</system:String>
+    <system:String x:Key="offlineListTxt">您可以从中获取脱机安装程序列表</system:String>
+    <system:String x:Key="offlineListTxt1">您可以从中获取较旧的脱机安装程序列表</system:String>
+    <system:String x:Key="offlineListTxt2">离线安装程序</system:String>
+    <system:String x:Key="offlineInstallersLinks">2019v1,https://prod-cdn.grapecity.com/c1installer/Installers/2019v1/C1Studios_20191.1.2.exe;2018v3,http://cdn.componentone.com/files/studioinstaller/C1StudioInstaller20183.1.10.exe;2018v2,http://cdn.componentone.com/files/studioinstaller/C1StudioInstaller20182.1.10.exe;2018v1,http://cdn.componentone.com/files/studioinstaller/C1StudioInstaller20181.1.17.exe
+;2017v3,http://cdn.componentone.com/files/studioinstaller/C1StudioInstaller20173.1.11.exe
+;2017v2,http://cdn.componentone.com/files/studioinstaller/C1StudioInstaller20172.1.15.exe
+;2017v1,http://cdn.componentone.com/files/studioinstaller/C1StudioInstaller20171.1.16.exe
+;2016v3,http://cdn.componentone.com/files/studioinstaller/C1StudioInstaller20163.2.7.exe
+;2016v2,http://cdn.componentone.com/files/studioinstaller/C1StudioInstaller20162.2.9.exe
+;2016v1,http://cdn.componentone.com/files/studioinstaller/C1StudioInstaller20161.1.25.exe
+;2015v3,http://cdn.componentone.com/files/studioinstaller/C1StudioInstaller20153.2.9.exe
+;2015v2,http://cdn.componentone.com/files/studioinstaller/C1StudiosInstallerv20152.1.17.exe
+;2015v1,http://cdn.componentone.com/files/studioinstaller/C1StudioInstaller2015.1.1.17.exe
+    </system:String>
+    <system:String x:Key="CopyTxt1">复制</system:String>
+    <system:String x:Key="InstallationMinFrmError">安装包需要的最低版本.NET FrameWork {0}</system:String>
+    <system:String x:Key="ToolsHeaderStr">工具</system:String>
+    <system:String x:Key="updtStr">更新</system:String>
+    <system:String x:Key="smWrongStr">安装此版本时出现错误。</system:String>
+    <system:String x:Key="dnOfflineStr">下载离线安装程序。</system:String>
+    <system:String x:Key="ifprxyStr">If you are running behind a proxy, please add/update your proxy settings by clicking</system:String>
+    <system:String x:Key="selectStr">选择</system:String>
+    <system:String x:Key="dataUploaderStr">ComponentOneControlPanelCN.exe</system:String>
+
+    <system:String x:Key="IncPreRlsTxt">包括预发行版本和修补程序版本</system:String>
+    <system:String x:Key="liveUpdateAnyStr">所有版本</system:String>
+    <system:String x:Key="prereleaseStr">(预发行)</system:String>
+    <system:String x:Key="hotfixreleaseStr">(修补程序)</system:String>
+    <system:String x:Key="parentRunningStr">此版本的父级：{0} 正在更新。 请稍后再试。</system:String>
+    <system:String x:Key="dnloadZipStr">下载压缩包</system:String>
+    <system:String x:Key="livelatestLicVersionInstalledStr">已安装最新的许可版本。</system:String>
+    <system:String x:Key="livelatestVersionInstalledStr">已安装最新的版本。</system:String>
+    <system:String x:Key="liveVersionInstalledStr">此版本已安装。</system:String>
+    <system:String x:Key="viewAllBldsStr">查看所有版本</system:String>
+    <system:String x:Key="noCompSrlKeyStr">在这台机器上找不到兼容的序列号。</system:String>
+    <system:String x:Key="refDataStr">刷新数据</system:String>
+    <system:String x:Key="ToolsInstallChooseStr">选择您要安装/更新的工具。</system:String>
+    <system:String x:Key="ToolLaunchStr">启动</system:String>
+    <system:String x:Key="BetaStr">Beta</system:String>
+    <system:String x:Key="PreviewStr">Preview</system:String>
+    <system:String x:Key="NewStr">新</system:String>
+    <system:String x:Key="dnloadForLiveStr">下载...</system:String>
+    <system:String x:Key="liveUpdtLatest1Str">最新版本</system:String>
+    <system:String x:Key="liveUpdtLatestLicn1Str">最新许可版本</system:String>
+
+    <system:String x:Key="avlVersStr">可用版本:</system:String>
+    <system:String x:Key="moreOptStr">更多选项</system:String>
+    <system:String x:Key="newVerAvStr">新版本可用</system:String>
+    <system:String x:Key="getStartStr">入门...</system:String>
+    <system:String x:Key="learnMore1Str">了解更多...</system:String>
+    <system:String x:Key="actionInstlTxt">安装</system:String>
+    <system:String x:Key="actionunInstlTxt">卸载</system:String>
+    <system:String x:Key="actionRepTxt">修复</system:String>
+    <system:String x:Key="net68CtrlTxt">.NET 6 &amp; .NET 8 控件</system:String>
+    <system:String x:Key="net67CtrlTxt">.NET 6 &amp; .NET 7 控件</system:String>
+    <system:String x:Key="net70CtrlTxt">.NET 7 控件</system:String>
+    <system:String x:Key="net80CtrlTxt">.NET 8 控件</system:String>
+    <system:String x:Key="net60CtrlTxt">.NET Framework 6.0 控件</system:String>
+    <system:String x:Key="net48CtrlTxt">.NET Framework 4.8 控件</system:String>
+    <system:String x:Key="net50CtrlTxt">.NET Framework 5.0 控件</system:String>
+    <system:String x:Key="net452CtrlTxt">.NET Framework 4.5.2 控件</system:String>
+    <system:String x:Key="net462CtrlTxt">.NET Framework 4.6.2 控件</system:String>
+    <system:String x:Key="net40CtrlTxt">.NET Framework 4.0 控件</system:String>
+    <system:String x:Key="net20CtrlTxt">.NET Framework 2.0 控件</system:String>
+    <system:String x:Key="incldCmnItmsTxt">包含共享项目:</system:String>
+    <system:String x:Key="installingTxt">正在安装</system:String>
+    <system:String x:Key="uninstallingTxt">正在卸载</system:String>
+    <system:String x:Key="repairingTxt">正在修复</system:String>
+    <system:String x:Key="selVerUnTxt">所选版本不可用.</system:String>
+    <system:String x:Key="errRmFlTxt">删除文件{0} :-{1}时出错</system:String>
+    <system:String x:Key="adgacText">添加{0}/{1} 文件到GAC.</system:String>
+    <system:String x:Key="crtFlsText">创建 {0}/{1} 文件.</system:String>
+    <system:String x:Key="vwDetailsText">查看详细信息</system:String>
+    <system:String x:Key="latestNewsText">最新动态</system:String>
+    <system:String x:Key="latestNewsErrorText">无法连接到我们的服务器以获取最新动态!!!</system:String>
+    <system:String x:Key="cntMakeChngeText">某些安装/卸载正在运行。请等待它们完成后再进行更改。</system:String>
+    <system:String x:Key="selAllText">全选</system:String>
+    <system:String x:Key="licenseGuids">S8:da3d5d14-691f-4908-aa3c-fd3239734232=ComponentOne WinForms Edition+44f06ce6-f604-4c52-9e69-a00cf1af27fb=ComponentOne WinForms Data Services Edition,S6:c02c28b7-1c24-4109-8eb3-f99c3905f3f1=ComponentOne WPF Edition,MV:839e1737-f256-46ea-b391-50da451c13a4=ComponentOne ASP.NET MVC Edition,MVCCore:839e1737-f256-46ea-b391-50da451c13a4=ComponentOne ASP.NET MVC Edition,BASE-BLAZOR:6631ee67-fec7-45b0-a771-4ec75cd748e3=ComponentOne Blazor Edition,SRVC:c5bb0312-acb6-46b4-9748-9c15cad46228=ComponentOne Data Services Edition+44f06ce6-f604-4c52-9e69-a00cf1af27fb=ComponentOne WinForms Data Services Edition,WA:c5bb0312-acb6-46b4-9748-9c15cad46228=ComponentOne Data Services Edition,AW:66129dc3-6206-4481-af49-00d38c22db2d=ComponentOne ASP.NET Web Forms Edition,WinUI:3d3dac88-91bd-48be-be2d-c1e72c71a8ae=ComponentOne WinUI &amp; MAUI Edition,MAUI:3d3dac88-91bd-48be-be2d-c1e72c71a8ae=ComponentOne WinUI &amp; MAUI Edition</system:String>
+    <system:String x:Key="gcEvalKey">MzMxY2Y2Y2QtYjczYy00MjlmLWJhNzktZmEyZjg1ZWViZDY4,NDYwNTkwMDZYWFhYWFhYWDA5Nw,Kg,VHJ1ZQ,NzQ0MA,VHJ1ZQ,LTMw,LTMw,VHJpYWw,,;FOh5mQqnDeQRF5vyT/FbVqgtHaqARg2xoIG6CtHFzVC6tc/7/ApSMCWZKiCd8vJMYBTTZ+Xbr/KzcD55MFob2rfjKSR0UWap2oexQP9njn6xf1zg5ytl1CJm/8Wxd2d0p5KxUgJbAVQcSx9F3qk1Ao9NI+3KVneEVkhn1SEdCUk</system:String>
+    <system:String x:Key="Lvl2BldRepTxt">构建存储库</system:String>
+    <system:String x:Key="licxformatStr">序列号必须是XXDDDXX-XX-DDDDDD-XX-XXXXXXX or DDDDDDDDDDDDDDDDDDD</system:String>
+    <system:String x:Key="srlKeyTyp">序列号类型:</system:String>
+    <system:String x:Key="inclNET5CTP">* 包括.NET 5 CTP预览版本</system:String>
+    <system:String x:Key="activeSUKeyNeeded">* 安装此版本需要激活的 Studio Enterprise 许可证</system:String>
+    <system:String x:Key="livednHeaderStr">正在下载 file.</system:String>
+    <system:String x:Key="livednErrHeaderStr">正在下载 file 错误.</system:String>
+    <system:String x:Key="livednSuccessHeaderStr">正在下载 file 成功 !!!</system:String>
+    <system:String x:Key="EditionFrameWorks">v68.0,net68CtrlTxt,11;v67.0,net67CtrlTxt,10;v7.0,net70CtrlTxt,9;v8.0,net80CtrlTxt,8;v4.8,net48CtrlTxt,7;v6.0,net60CtrlTxt,5;v5.0,net50CtrlTxt,4;v4.6.2,net462CtrlTxt,6;v4.5.2,net452CtrlTxt,3;v4.0,net40CtrlTxt,2;v2.0,net20CtrlTxt,1</system:String>
+    <system:String x:Key="ChangeDownloadDirTxt">下载目录 :</system:String>
+    <system:String x:Key="UpdatingVisualStudioTxt">正在更新 Visual Studio...</system:String>
+    <system:String x:Key="VersionTxt">2024.2.1.9</system:String>
+    <system:String x:Key="CallString">400 657 6008</system:String>
+    <system:String x:Key="ContactUsString">联系我们</system:String>
+    <system:String x:Key="FreeTrialString">ComponentOne 30 天免费试用</system:String>
+    <system:String x:Key="C1ControlsDescriptionString" xml:space="preserve">ComponentOne 是一套完整的快速、灵活且功能丰富的 C# 和 VB.NET UI 组件，包括数据网格、图表、输入、报表、布局等。请选择您感兴趣的 .NET 平台以开始您的 30 天免费试用。</system:String>
+    <system:String x:Key="ProceedTrialString">安装所选控件</system:String>
+    <system:String x:Key="FullVersionString">显示完整安装程序</system:String>
+    <system:String x:Key="ServiceConnectionTypeLink">https://gcpkg.blob.core.windows.net/c1installer/webinstaller/2024v2/data/EN/ServiceConnectionType.json</system:String>
+    <system:String x:Key="closeTxt">关闭</system:String>
+    <system:String x:Key="chkIntntConnectionTxt">检查互联网连接中...</system:String>
+    <system:String x:Key="offlineInstallerLink">https://gcpkg.blob.core.windows.net/c1installer/webinstaller/Latest/c1EnOfflineInstaller.html?release=latest</system:String>
+    <system:String x:Key="LocalProdJson">C:\ProgramData\Package Cache\{60F081A4-1599-4305-86FB-B27BFC0D8F38}\c1controlPanel.json</system:String>
+    <system:String x:Key="LocalUpdateJson">C:\ProgramData\Package Cache\{60F081A4-1599-4305-86FB-B27BFC0D8F38}\updatesc1live.json</system:String>
+    <system:String x:Key="readDataPreReleaseStr">从预发布服务器获取数据：{0} %</system:String>
+    <system:String x:Key="ErrDeserTxt">反序列化 {0} 的 JSON 时出错：{1}</system:String>
+    <system:String x:Key="InUninstlPrgTxt">安装/卸载进行中</system:String>
+    <system:String x:Key="dwnLoadFlsStr">(正在下载 {0}/{1} 个文件)</system:String>
+    <system:String x:Key="isAbortedStr">已中止</system:String>
+    <system:String x:Key="bkFilsText">(正在备份 {0}/{1} 个文件)</system:String>
+    <system:String x:Key="dlFilsText">(正在删除 {0}/{1} 个文件)</system:String>
+    <system:String x:Key="DepositingFileText">正在存放 {0}/{1} 个文件</system:String>
+    <system:String x:Key="admcConfigText">正在向 machine.config 文件添加条目</system:String>
+    <system:String x:Key="revrtBkFlsTxt">正在还原 {0}/{1} 个文件</system:String>
+    <system:String x:Key="msiErrorText">安装/卸载 MSI 时出错。{0}。日志文件位于 {1}</system:String>
+    <system:String x:Key="installMsiFileText">正在安装 {0}</system:String>
+    <system:String x:Key="UpdateTxt">更新</system:String>
+    <system:String x:Key="ErrorInstCommonTxt">安装一些公共文件时发生错误。日志文件位于 {0}。但是，您仍然可以继续使用已安装的版本。</system:String>
+    <system:String x:Key="UpdatingVisualStudioCloseTxt">这可能需要一些时间。您可以通过点击下面的按钮返回主界面。安装过程将在后台继续，已安装的扩展只有在该过程完成后才能正常工作。</system:String>
+    <system:String x:Key="UninstlPrgTxt">卸载进行中</system:String>
+	<system:String x:Key="noprodInstalledTxt">工具无法找到任何已安装的版本</system:String>
+	<system:String x:Key="controlPanelRegName">ComponentOneControlPanel</system:String>
+	<system:String x:Key="LiveInstVerWCTxt">已安装版本</system:String>
+	<system:String x:Key="instlOptionsStr">安装选项</system:String>
+	<system:String x:Key="backTrialTxt">显示试用版安装程序</system:String>
+	<system:String x:Key="UpdateControlsString">更新所选控件</system:String>
+	<system:String x:Key="installedStr">已安装</system:String>
+	<system:String x:Key="ActivityLogTxt">活动日志</system:String>
+	<system:String x:Key="actvLcsnProgrsTxt">正在激活许可证，请稍候</system:String>
+	<system:String x:Key="errActvLcnsTxt">激活许可证时出错</system:String>
+	<system:String x:Key="fullvrsnBnrTxt">欢迎回来！这是 ComponentOne 控制面板，您可以在这里安装更新</system:String>
+	<system:String x:Key="updatingLiveStr">将 {0} 更新到版本：{1}</system:String>
+	<system:String x:Key="downloadingFileToStr">正在下载 {0}</system:String>
+	<system:String x:Key="defaultServiceUrl">https://s1stage.componentone.com</system:String>
+	<system:String x:Key="defaultServiceType">1</system:String>
+	<system:String x:Key="PathNotRootedTxt">路径不是根路径。</system:String>
+    <system:String x:Key="HelpLink">https://developer.mescius.com/blogs/welcome-to-componentone-controlpanel</system:String>
+	<system:String x:Key="InUninstlActionHeadrTxt">安装/卸载进行中</system:String>
+	<system:String x:Key="InUninstlActionCompletedTxt">安装/卸载已完成!!!</system:String>
+	<system:String x:Key="InUninstlActionAbortedTxt">安装/卸载已中止!!!</system:String>
+</ResourceDictionary>

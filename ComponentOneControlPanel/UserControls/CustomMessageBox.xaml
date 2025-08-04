@@ -1,0 +1,196 @@
+﻿<Window
+    x:Class="C1.Tools.ComponentOneControlPanel.UserControls.CustomMessageBox"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:C1.Tools.ComponentOneControlPanel.UserControls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="{Binding Title}"
+    Width="450"
+    Height="Auto"
+    Background="#F5F5F5"
+    BorderBrush="#3276B1"
+    BorderThickness="1"
+    ResizeMode="NoResize"
+    SizeToContent="Height"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    <Window.Resources>
+        <!--  Button Style  -->
+        <Style x:Key="MessageBoxButton" TargetType="Button">
+            <Setter Property="Width" Value="85" />
+            <Setter Property="Height" Value="30" />
+            <Setter Property="Margin" Value="5" />
+            <Setter Property="Background" Value="#3276B1" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="#2C699A"
+                            BorderThickness="1"
+                            CornerRadius="2">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#2C699A" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#1C4966" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!--  Icon templates  -->
+        <DataTemplate x:Key="InfoIcon">
+            <Grid Width="32" Height="32">
+                <Ellipse
+                    Width="32"
+                    Height="32"
+                    Fill="#3276B1" />
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    FontSize="22"
+                    FontWeight="Bold"
+                    Foreground="White"
+                    Text="i" />
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate x:Key="WarningIcon">
+            <Grid Width="32" Height="32">
+                <Polygon Fill="#F0AD4E" Points="16,0 32,32 0,32" />
+                <TextBlock
+                    Margin="0,0,0,4"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    FontSize="22"
+                    FontWeight="Bold"
+                    Foreground="White"
+                    Text="!" />
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate x:Key="ErrorIcon">
+            <Grid Width="32" Height="32">
+                <Ellipse
+                    Width="32"
+                    Height="32"
+                    Fill="#D9534F" />
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    FontSize="24"
+                    FontWeight="Bold"
+                    Foreground="White"
+                    Text="×" />
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate x:Key="QuestionIcon">
+            <Grid Width="32" Height="32">
+                <Ellipse
+                    Width="32"
+                    Height="32"
+                    Fill="#5CB85C" />
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    FontSize="22"
+                    FontWeight="Bold"
+                    Foreground="White"
+                    Text="?" />
+            </Grid>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!--  Header with title  -->
+        <TextBlock
+            Grid.Row="0"
+            Margin="0,0,0,10"
+            FontSize="16"
+            FontWeight="SemiBold"
+            Foreground="#444444"
+            Text="{Binding Title}" />
+
+        <!--  Content area  -->
+        <Grid Grid.Row="1" Margin="0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!--  Icon (can be bound to change depending on message type)  -->
+            <ContentControl
+                Grid.Column="0"
+                Margin="0,0,15,0"
+                VerticalAlignment="Top"
+                Content="{Binding}"
+                ContentTemplate="{Binding IconTemplate}" />
+
+            <!--  Message text  -->
+            <TextBlock
+                Grid.Column="1"
+                VerticalAlignment="Center"
+                FontSize="14"
+                Text="{Binding Message}"
+                TextWrapping="Wrap" />
+        </Grid>
+
+        <!--  Button area  -->
+        <StackPanel
+            Grid.Row="2"
+            Margin="0,15,0,0"
+            HorizontalAlignment="Right"
+            Orientation="Horizontal">
+
+            <!--  OK button  -->
+            <Button
+                x:Name="OkButton"
+                Click="OkButton_Click"
+                Content="OK"
+                IsDefault="True"
+                Style="{StaticResource MessageBoxButton}"
+                Visibility="{Binding OkButtonVisibility}" />
+
+            <!--  Yes button  -->
+            <Button
+                x:Name="YesButton"
+                Click="YesButton_Click"
+                Content="Yes"
+                Style="{StaticResource MessageBoxButton}"
+                Visibility="{Binding YesButtonVisibility}" />
+
+            <!--  No button  -->
+            <Button
+                x:Name="NoButton"
+                Click="NoButton_Click"
+                Content="No"
+                Style="{StaticResource MessageBoxButton}"
+                Visibility="{Binding NoButtonVisibility}" />
+
+            <!--  Cancel button  -->
+            <Button
+                x:Name="CancelButton"
+                Click="CancelButton_Click"
+                Content="Cancel"
+                IsCancel="True"
+                Style="{StaticResource MessageBoxButton}"
+                Visibility="{Binding CancelButtonVisibility}" />
+        </StackPanel>
+    </Grid>
+</Window>

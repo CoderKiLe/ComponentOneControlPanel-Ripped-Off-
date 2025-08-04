@@ -1,0 +1,8 @@
+﻿{
+  "LatestVersion": "2025.1.13.1",
+  "LatestSHA": "C3E4E9B005999A2D8F74AF49DC5D47CE98FEF57BAFF3CB7DEDF04623755FA1DC",
+  "LatestUrl": "https://prod-cdn.grapecity.com/c1installer/webinstaller/2024v2/ReleaseInstallers/EN/ComponentOneControlPanel_20251.13.1.7z",
+  "ControlPanelJsonSha": "94e499d696585681ff2f5f1abca76d0f8969b7b96b5c1c588de078b63f8342cb",
+  "UpdatesJsonSha": "280f52a8dac6acb5960383d7e78cd4da000113526cb32faaf2403fff412e57e8",
+  "ServiceConnectionType": 0
+}

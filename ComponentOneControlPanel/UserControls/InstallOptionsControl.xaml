@@ -1,0 +1,143 @@
+﻿<UserControl
+    x:Class="C1.Tools.ComponentOneControlPanel.UserControls.InstallOptionsControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:C1="http://schemas.componentone.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:C1.Tools.ComponentOneControlPanel.UserControls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    mc:Ignorable="d">
+    <StackPanel>
+        <TextBlock
+            Margin="0"
+            HorizontalAlignment="Left"
+            FontSize="20"
+            Style="{StaticResource BoldHedrTxtStyle}"
+            Text="{StaticResource instlOptionsStr}" />
+        <C1:C1ScrollViewer
+            x:Name="c1ScrollViewer"
+            Height="500"
+            Margin="5,10,0,0"
+            PreviewMouseWheel="C1TreeView_PreviewMouseWheel"
+            Style="{StaticResource CustomizedC1ScrollViewerStyle}">
+            <StackPanel>
+                <ItemsControl ItemsSource="{Binding Editions, RelativeSource={RelativeSource AncestorType=UserControl}}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Vertical" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <C1:C1TreeView
+                                ExpandOnClick="True"
+                                ItemsSource="{Binding InstallOptions}"
+                                Style="{StaticResource optionsTreeViewStyle}">
+                                <C1:C1TreeView.Visibility>
+                                    <MultiBinding Converter="{StaticResource edOptVisCnvrt}">
+                                        <Binding Path="InstallationStatus" />
+                                        <Binding Path="IsChecked" />
+                                        <Binding Path="IsRepairChecked" />
+                                    </MultiBinding>
+                                </C1:C1TreeView.Visibility>
+                                <C1:C1TreeView.ItemTemplate>
+                                    <HierarchicalDataTemplate ItemsSource="{Binding InstallOptions}">
+                                        <TextBlock
+                                            Margin="20,5,0,5"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Center"
+                                            FontSize="12"
+                                            Style="{StaticResource TreeHeaderTextBlockStyle}"
+                                            Text="{Binding Display}"
+                                            TextWrapping="Wrap" />
+                                        <HierarchicalDataTemplate.ItemTemplate>
+                                            <HierarchicalDataTemplate ItemsSource="{Binding InstallOptions}">
+                                                <CheckBox
+                                                    Width="250"
+                                                    Height="15"
+                                                    Margin="10,0,0,2"
+                                                    Content="{Binding Display}"
+                                                    IsChecked="{Binding IsChecked}"
+                                                    Style="{StaticResource optionsCheckBoxStyle}" />
+                                            </HierarchicalDataTemplate>
+                                        </HierarchicalDataTemplate.ItemTemplate>
+                                    </HierarchicalDataTemplate>
+                                </C1:C1TreeView.ItemTemplate>
+                            </C1:C1TreeView>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <StackPanel Margin="0,7,0,5" Orientation="Horizontal">
+                    <Ellipse
+                        Width="10"
+                        Height="10"
+                        Margin="0,7,10,0"
+                        VerticalAlignment="Top"
+                        Fill="#0088ff" />
+                    <TextBlock
+                        Margin="0"
+                        VerticalAlignment="Top"
+                        FontSize="15"
+                        Style="{StaticResource BoldHedrTxtStyle}"
+                        Text="{StaticResource incldCmnItmsTxt}" />
+
+                </StackPanel>
+                <ItemsControl ItemsSource="{Binding CommonInstallItems, RelativeSource={RelativeSource AncestorType=UserControl}}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Vertical" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="2" Orientation="Horizontal">
+                                <Border
+                                    x:Name="brdr"
+                                    Width="20"
+                                    Height="20"
+                                    Background="Transparent"
+                                    BorderBrush="Transparent"
+                                    BorderThickness="2">
+                                    <Rectangle
+                                        Width="15"
+                                        Height="10"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center">
+                                        <Rectangle.Fill>
+                                            <DrawingBrush>
+                                                <DrawingBrush.Drawing>
+                                                    <DrawingGroup Opacity="1">
+                                                        <DrawingGroup.Children>
+                                                            <DrawingGroup Opacity="1">
+                                                                <DrawingGroup.Children>
+                                                                    <GeometryDrawing Brush="#0088ff" Pen="{x:Null}">
+                                                                        <GeometryDrawing.Geometry>
+                                                                            <PathGeometry Figures="M21.652,3.211c-0.293-0.295-0.77-0.295-1.061,0L9.41,14.34  c-0.293,0.297-0.771,0.297-1.062,0L3.449,9.351C3.304,9.203,3.114,9.13,2.923,9.129C2.73,9.128,2.534,9.201,2.387,9.351  l-2.165,1.946C0.078,11.445,0,11.63,0,11.823c0,0.194,0.078,0.397,0.223,0.544l4.94,5.184c0.292,0.296,0.771,0.776,1.062,1.07  l2.124,2.141c0.292,0.293,0.769,0.293,1.062,0l14.366-14.34c0.293-0.294,0.293-0.777,0-1.071L21.652,3.211z" FillRule="Nonzero" />
+                                                                        </GeometryDrawing.Geometry>
+                                                                    </GeometryDrawing>
+
+                                                                </DrawingGroup.Children>
+                                                            </DrawingGroup>
+                                                        </DrawingGroup.Children>
+                                                    </DrawingGroup>
+                                                </DrawingBrush.Drawing>
+                                            </DrawingBrush>
+                                        </Rectangle.Fill>
+                                    </Rectangle>
+                                </Border>
+                                <TextBlock
+                                    Margin="5,0"
+                                    Style="{StaticResource CntrlDescTxtStyle}"
+                                    Text="{Binding}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </C1:C1ScrollViewer>
+
+    </StackPanel>
+</UserControl>

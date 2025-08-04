@@ -1,0 +1,32 @@
+﻿<UserControl x:Class="C1.Tools.ComponentOneControlPanel.UserControls.YearGroupedActivityControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:C1.Tools.ComponentOneControlPanel.UserControls"
+             xmlns:controls="clr-namespace:C1.Tools.ComponentOneControlPanel.UserControls"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid Margin="20,30,0,0">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="100"></ColumnDefinition>
+            <ColumnDefinition></ColumnDefinition>
+            
+        </Grid.ColumnDefinitions>
+        <TextBlock Text="{Binding Year}" Style="{StaticResource CntrlDescTxtStyle}" Margin="0,10,0,0" FontSize="16" HorizontalAlignment="Left"/>
+
+        <ItemsControl ItemsSource="{Binding Activitys}" Grid.Column="1" Panel.ZIndex="2" >
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Vertical" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <controls:ActivityControl DisplayActivity="{Binding .}"></controls:ActivityControl>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        
+    </Grid>
+</UserControl>

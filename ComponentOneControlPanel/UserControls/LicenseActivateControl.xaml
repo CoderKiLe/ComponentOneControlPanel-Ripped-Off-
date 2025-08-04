@@ -1,0 +1,64 @@
+﻿<UserControl x:Class="C1.Tools.ComponentOneControlPanel.UserControls.LicenseActivateControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:C1.Tools.ComponentOneControlPanel.UserControls"
+             xmlns:c1="http://schemas.componentone.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:C1.Tools.ComponentOneControlPanel.UserControls"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <StackPanel Orientation="Vertical">
+            <Border BorderBrush="#e3e3e3" BorderThickness="0,0,0,1" Margin="0,0,0,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                <TextBlock Text="{StaticResource activateStr}" Style="{StaticResource BoldHedrTxtStyle}"
+               FontSize="18" Margin="15,0,0,0" Height="36" VerticalAlignment="Center" HorizontalAlignment="Left"></TextBlock>
+            </Border>
+            <StackPanel Orientation="Vertical" Margin="15,43,0,0">
+                <TextBlock Text="{StaticResource keyStr}" Style="{StaticResource CntrlDescTxtStyle}" Margin="0"
+           HorizontalAlignment="Left" ></TextBlock>
+                <TextBox Margin="0,8,0,0" Height="32" Width="377" Style="{StaticResource dataTxtBoxStyle}"
+                         HorizontalAlignment="Left" Text="{Binding LicenseKey,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"></TextBox>
+                <StackPanel Orientation="Vertical" Visibility="{Binding LicenseKey,
+                UpdateSourceTrigger=PropertyChanged,Converter={StaticResource osKyAcVsCnvrt},ConverterParameter='1'}" x:Name="newKeyPanel">
+                    <TextBlock Text="{StaticResource srlKeyTyp}" Style="{StaticResource CntrlDescTxtStyle}" Margin="0,23,0,0"
+HorizontalAlignment="Left"  ></TextBlock>
+                    <c1:C1ComboBox x:Name="serialBox"  ItemsSource="{Binding SerialKeyTypes,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource C1ComboBoxForLicenseStyle}" DisplayMemberPath="ProductName"
+                             Width="377" Height="32" HorizontalAlignment="Left" Margin="0,8,0,0" DropDownHeight="200" 
+                                BorderBrush="Transparent"></c1:C1ComboBox>
+                </StackPanel>
+
+                <StackPanel Orientation="Vertical" Visibility="{Binding LicenseKey,
+                UpdateSourceTrigger=PropertyChanged,Converter={StaticResource osKyAcVsCnvrt},ConverterParameter='0'}" x:Name="oldKeyPanel">
+
+                    <TextBlock Text="{StaticResource nameStr}" Style="{StaticResource CntrlDescTxtStyle}" Margin="0,23,0,0"
+HorizontalAlignment="Left" ></TextBlock>
+                    <TextBox Margin="0,8,0,0" Height="32" Width="377" Style="{StaticResource dataTxtBoxStyle}"
+         HorizontalAlignment="Left" Text="{Binding CustomerName,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"></TextBox>
+                    <TextBlock Text="{StaticResource companyStr}" Style="{StaticResource CntrlDescTxtStyle}" Margin="0,23,0,0"
+HorizontalAlignment="Left" ></TextBlock>
+                    <TextBox Margin="0,8,0,0" Height="32" Width="377" Style="{StaticResource dataTxtBoxStyle}"
+         HorizontalAlignment="Left" Text="{Binding CompanyName,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"></TextBox>
+
+                </StackPanel>
+                <Button  Width="120" Height="32" HorizontalAlignment="Left"
+                          Content="{StaticResource activateStr}" Margin="0,35,0,0" Click="ActivateButton_Click">
+                    <Button.Style>
+                        <MultiBinding Converter="{StaticResource srlAcBtnStCnvrt}">
+                            <Binding ElementName="oldKeyPanel" Path="Visibility"></Binding>
+                            <Binding ElementName="newKeyPanel" Path="Visibility"></Binding>
+                            <Binding Path="CustomerName"></Binding>
+                            <Binding Path="CompanyName"></Binding>
+                            <Binding ElementName="serialBox" Path="SelectedItem"></Binding>
+                        </MultiBinding>
+                    </Button.Style>
+                </Button>
+            </StackPanel>
+
+        </StackPanel>
+        <controls:ErrorControl Margin="0,0,0,0" Visibility="{Binding ShowError , UpdateSourceTrigger=PropertyChanged , Converter={StaticResource spnrVsbCnvrt}}" CloseButtonClicked="ErrorControl_CloseButtonClicked"  ErrorMessage="{Binding ErrorMessage}"></controls:ErrorControl>
+        <controls:SuccessControl Margin="0,0,0,0" Visibility="{Binding ShowSuccess, UpdateSourceTrigger=PropertyChanged , Converter={StaticResource spnrVsbCnvrt}}" CloseButtonClicked="SuccessControl_CloseButtonClicked"></controls:SuccessControl>
+
+    </Grid>
+   
+</UserControl>
